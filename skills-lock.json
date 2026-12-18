@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "better-interface": {
+      "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+      "computedHash": "d2b23792726b6dca483cb51066507c00c89f98540105905691e9c959f6fb5c7e",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-motion": {
+      "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+      "computedHash": "0054b4a6ba14cf7b8827d1e8fb8330e9627621e1e4990b70c3e132dd70bbde75",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "visant-killer": {
+      "commit": "6c382e19215d5c8b9e7a496dea0c7d5f8dd1b00b",
+      "computedHash": "a35e73dceab533bb7bccb2f7f2182a71f2f2d364817d4b24b1bad5400656c0be",
+      "skillPath": "visant-killer/SKILL.md",
+      "source": "pedrojaques99/visant-skills-public",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
