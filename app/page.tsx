@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { MotionToggle } from "@/components/MotionToggle";
 import { FaqList } from "@/components/FaqList";
+import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingCarousel } from "@/components/PricingCarousel";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
@@ -70,13 +71,13 @@ export default function Home() {
           <div className={hero.grid}>
             <div className={hero.primary}>
               <h1 id="hero-title" className={hero.title}>
-                <span className={hero.line} data-hero-part="0">Seu site pronto</span>{" "}
-                <span className={hero.line} data-hero-part="1">em até <span className={hero.delivery}>7 dias úteis</span></span>
+                <span className={hero.line} data-hero-part="0">Sites para empresas,</span>{" "}
+                <span className={hero.line} data-hero-part="1">prontos em até <span className={hero.delivery}>7 dias úteis</span></span>
               </h1>
 
               <div className={hero.copy} data-hero-part="2">
                 <p>
-                  Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento.
+                  Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento. Também faço dashboards e sistemas sob medida.
                 </p>
 
                 <div className={hero.actions}>
@@ -90,15 +91,7 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className="hero-offers" aria-label="O que faço e a partir de quanto">
-              <p className="hero-offers-title">O que faço</p>
-              <ul>
-                <li><a href="#valores"><span>Landing page</span><span>a partir de R$ 600</span></a></li>
-                <li><a href="#valores"><span>Site institucional</span><span>a partir de R$ 1.300</span></a></li>
-                <li><a href="#valores"><span>Dashboard</span><span>a partir de R$ 700</span></a></li>
-                <li><a href="#valores"><span>Sistema</span><span>conforme a necessidade</span></a></li>
-              </ul>
-            </aside>
+            <HeroShowcase />
           </div>
           </div>
         </section>

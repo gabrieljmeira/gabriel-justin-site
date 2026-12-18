@@ -1,0 +1,59 @@
+.figure { margin: 0; min-width: 0; --c-bg: #eef6f3; --c-ink: #0e3a35; --c-acc: #0b7a69; --c-soft: #dcebe6; --c-on: #fff; }
+
+.browser {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  border: 1px solid var(--line);
+}
+.chrome { display: flex; align-items: center; gap: 1.1cqw; height: 4.4cqw; padding: 0 2cqw; background: var(--c-soft); }
+.chrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .3; }
+.chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 1.3cqw/1 ui-monospace, Menlo, monospace; opacity: .75; }
+
+/* The visible window is 66cqw tall; the page is 150cqw, so it scrolls 84cqw. */
+.viewport { position: relative; height: 66cqw; overflow: hidden; }
+.page { height: 150cqw; display: flex; flex-direction: column; }
+:global(html[data-motion="full"]) .page { animation: page-scroll 44s ease-in-out infinite alternate; }
+@keyframes page-scroll {
+  0%, 8% { transform: translateY(0); }
+  92%, 100% { transform: translateY(-84cqw); }
+}
+
+.nav { flex: none; height: 6.4cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; font: 500 1.5cqw/1 var(--font-sans); }
+.nav b { margin-right: auto; font: 700 2.5cqw/1 var(--font-display); }
+.nav span { opacity: .7; }
+.nav u { padding: 1.1cqw 2cqw; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); text-decoration: none; font-weight: 600; }
+
+.hero { flex: none; height: 49.6cqw; display: grid; grid-template-columns: 1.15fr .85fr; gap: 4cqw; align-items: center; padding: 0 4cqw; }
+.copy small { display: block; font: 600 1.5cqw/1 var(--font-sans); color: var(--c-acc); }
+.headline { margin: 1.4cqw 0 1.6cqw; font: 600 5.6cqw/1.04 var(--font-display); letter-spacing: -.02em; }
+.copy p { margin: 0 0 2.4cqw; font-size: 1.9cqw; line-height: 1.4; opacity: .75; }
+.btn { display: inline-block; padding: 1.5cqw 2.8cqw; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 1.7cqw/1 var(--font-sans); }
+
+.slots { display: grid; gap: 1.3cqw; padding: 2.8cqw; border-radius: 1.4cqw; background: #fff; font-size: 1.7cqw; }
+.slots b { font: 700 1.9cqw/1.2 var(--font-sans); margin-bottom: .6cqw; }
+.slots p { display: flex; justify-content: space-between; margin: 0; padding-bottom: 1.1cqw; border-bottom: 1px solid #d5e6e0; font-weight: 500; }
+.slots p span { opacity: .65; font-weight: 400; }
+.slots em { margin-top: .8cqw; padding: 1.3cqw 0; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 1.7cqw/1 var(--font-sans); text-align: center; }
+
+.section { flex: none; padding: 5cqw 4cqw 0; }
+.alt { background: #fff; padding-bottom: 5cqw; margin-top: 5cqw; }
+.sectionTitle { margin-bottom: 3cqw; font: 600 3.4cqw/1.1 var(--font-display); letter-spacing: -.015em; }
+.cards, .people, .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+.cards > div { padding: 2.6cqw; border-radius: 1.2cqw; background: #fff; }
+.cards b, .people b { display: block; font: 600 2cqw/1.2 var(--font-sans); }
+.cards p, .people p, .steps p { margin: .8cqw 0 0; font-size: 1.6cqw; line-height: 1.4; opacity: .72; }
+.people > div { display: grid; justify-items: start; }
+.people i { width: 9cqw; height: 9cqw; margin-bottom: 1.6cqw; display: grid; place-items: center; border-radius: 50%; background: var(--c-soft); font: 600 3.6cqw/1 var(--font-display); font-style: normal; color: var(--c-acc); }
+.steps > div { display: grid; gap: 1cqw; justify-items: start; }
+.steps i { width: 4.4cqw; height: 4.4cqw; display: grid; place-items: center; border-radius: 50%; background: var(--c-acc); color: var(--c-on); font: 600 2cqw/1 var(--font-sans); font-style: normal; }
+.steps p { margin: 0; opacity: 1; font-size: 1.8cqw; font-weight: 500; }
+
+.footer { margin-top: auto; padding: 3cqw 4cqw; display: flex; justify-content: space-between; align-items: center; background: var(--c-ink); color: #eef6f3; font-size: 1.5cqw; }
+.footer b { font: 700 2.4cqw/1 var(--font-display); }
+
+.caption { margin: 16px 0 0; max-width: 60ch; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.caption a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
