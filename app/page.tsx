@@ -104,7 +104,7 @@ export default function Home() {
             <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
             <div className="section-content">
               <header className="section-heading">
-                <h2 id="examples-title">Conceitos que eu mesmo desenhei.</h2>
+                <h2 id="examples-title">Exemplos feitos por mim, com empresas fictícias.</h2>
                 <p>Empresas, painéis e sistemas fictícios, criados para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
               </header>
               <Showcase />
@@ -120,7 +120,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading services-heading">
-                <h2 id="services-title">Do desenho à publicação, tudo comigo.</h2>
+                <h2 id="services-title">Design, código e publicação ficam comigo.</h2>
               </header>
 
               <div className="service-capabilities">
@@ -166,7 +166,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading pricing-heading">
-                <h2 id="pricing-title">Quanto custa, antes de começar.</h2>
+                <h2 id="pricing-title">Quanto custa.</h2>
               </header>
 
               <PricingOffers directContact={directContact} />
@@ -215,7 +215,7 @@ export default function Home() {
 
             <div className="section-content about-content">
               <header className="section-heading about-heading">
-                <h2 id="about-title">Seu projeto, direto comigo.</h2>
+                <h2 id="about-title">Quem vai fazer o seu site.</h2>
               </header>
 
               <div className="about-copy-grid">
@@ -231,13 +231,6 @@ export default function Home() {
 
               <p className="about-stack"><span>No dia a dia</span> Next.js · React · TypeScript · HTML e CSS</p>
 
-              <dl className="about-facts">
-                <div><dt>48h</dt><dd>Primeiro conceito visual</dd></div>
-                <div><dt>7 dias úteis</dt><dd>Entrega, depois da confirmação e dos materiais</dd></div>
-                <div><dt>Seu nome</dt><dd>Domínio registrado em nome do cliente</dd></div>
-                <div><dt>Pix</dt><dd>Pagamento do projeto inicial</dd></div>
-              </dl>
-
             </div>
           </div>
         </section>
@@ -250,7 +243,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading faq-heading">
-                <h2 id="faq-title">Antes de começar.</h2>
+                <h2 id="faq-title">Perguntas frequentes.</h2>
               </header>
 
               <div className="faq-list">
@@ -274,10 +267,6 @@ export default function Home() {
 
         <section className="final-cta reveal-section" id="contato" aria-labelledby="start-title">
           <div className="shell">
-          <div className="final-cta-index">
-            <span>Começar</span>
-          </div>
-
           <h2 id="start-title">Conte sobre o site que sua empresa precisa.</h2>
 
           <div className="final-cta-grid">
