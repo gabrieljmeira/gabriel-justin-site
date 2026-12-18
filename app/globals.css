@@ -4695,3 +4695,12 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 @media (min-width: 900px) { .hero-offers { margin-top: 0; } }
 .hero-v3 div[data-hero-part="0"]:not([class*="line"]) { justify-content: flex-end; }
 .hero-v3 div[data-hero-part="0"] button { margin-left: auto; }
+
+/* Valores: condições em linhas (rótulo e texto), no lugar dos três blocos com números grandes. */
+.terms { margin: clamp(40px, 5vw, 64px) 0 0; border-bottom: 1px solid var(--line); }
+.terms > div { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--line); }
+.terms dt { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.terms dd { margin: 0; color: var(--text); font-size: 1.125rem; line-height: 1.5; max-width: 60ch; }
+@media (min-width: 760px) {
+  .terms > div { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; align-items: baseline; }
+}

@@ -128,21 +128,24 @@ export default function Home() {
 
               <PricingCarousel directContact={directContact} />
 
-              <div className="pricing-included">
-                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
-              </div>
-              <div className="commercial-conditions">
-                <article><span>Pagamento inicial</span><strong>Pix</strong><p>Valor final e escopo combinados antes do início.</p></article>
-                <article>
-                  <span>Renovação a partir do 2º ano</span>
-                  <strong>R$ 300/ano</strong>
-                  <p>Domínio e hospedagem. Pagamento por Pix ou cartão.</p>
-                </article>
-                <article>
-                  <span>Titularidade do domínio</span>
-                  <strong>Registrado em seu nome</strong>
-                </article>
-              </div>
+              <dl className="terms">
+                <div>
+                  <dt>Já incluso nos sites</dt>
+                  <dd>Design personalizado e responsivo, mais domínio e hospedagem no primeiro ano.</dd>
+                </div>
+                <div>
+                  <dt>Pagamento inicial</dt>
+                  <dd>Pix. Valor final e escopo combinados antes do início.</dd>
+                </div>
+                <div>
+                  <dt>Renovação a partir do 2º ano</dt>
+                  <dd>R$ 300/ano para domínio e hospedagem. Pagamento por Pix ou cartão.</dd>
+                </div>
+                <div>
+                  <dt>Domínio</dt>
+                  <dd>Registrado em seu nome.</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
