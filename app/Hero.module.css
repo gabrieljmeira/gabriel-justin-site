@@ -201,3 +201,18 @@
   .value { transition: transform var(--dur-panel) var(--ease-base); }
   :global(html[data-motion="full"]) .proof:hover .value { transform: translateY(-3px); }
 }
+
+/* O prazo do primeiro conceito, em destaque: número grande e uma linha, sem caixa nem selo. */
+.copy > .fact {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  max-width: none;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.fact strong { color: var(--accent); font: 600 clamp(2.8rem, 4.6vw, 4.2rem)/.9 var(--font-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
