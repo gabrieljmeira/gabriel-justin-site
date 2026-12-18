@@ -5,7 +5,7 @@ import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { MotionToggle } from "@/components/MotionToggle";
-import { ProcessStepper } from "@/components/ProcessStepper";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
 import { MobileCta } from "@/components/MobileCta";
@@ -22,6 +22,10 @@ const questionsContact = whatsappUrl(
 );
 
 const faq = [
+  { question: "Quanto tempo leva?", answer: "O primeiro conceito visual chega em até 48h. A entrega do site acontece em até 7 dias úteis, contados depois da confirmação e do envio dos materiais." },
+  { question: "O domínio fica no meu nome?", answer: "Sim. O domínio é registrado em seu nome. Domínio e hospedagem estão incluídos no primeiro ano, e a renovação a partir do 2º ano custa R$ 300/ano." },
+  { question: "Como funciona o pagamento?", answer: "O projeto inicial é pago por Pix. A renovação anual pode ser paga por Pix ou cartão. O valor final e o escopo são combinados antes do início." },
+  { question: "Você faz dashboards e sistemas?", answer: "Sim. Valores e prazos de dashboards e sistemas são combinados caso a caso, depois de uma conversa sobre o que você precisa." },
   { question: "E se eu ainda não tiver logo ou materiais?", answer: "Alinhamos os materiais necessários antes do início. Criação de logo e serviços adicionais não estão incluídos automaticamente." },
 ];
 
@@ -249,7 +253,7 @@ export default function Home() {
                 <h2 id="process-title">Como o projeto acontece.</h2>
               </header>
 
-              <ProcessStepper />
+              <ProcessSteps />
 
             </div>
           </div>
@@ -276,6 +280,12 @@ export default function Home() {
                 </div>
               </div>
 
+              <dl className="about-facts">
+                <div><dt>48h</dt><dd>Primeiro conceito visual</dd></div>
+                <div><dt>7 dias úteis</dt><dd>Entrega, depois da confirmação e dos materiais</dd></div>
+                <div><dt>Seu nome</dt><dd>Domínio registrado em nome do cliente</dd></div>
+                <div><dt>Pix</dt><dd>Pagamento do projeto inicial</dd></div>
+              </dl>
 
             </div>
           </div>
