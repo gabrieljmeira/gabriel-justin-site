@@ -6,6 +6,7 @@ import s from "./HeroShowcase.module.css";
 export function HeroShowcase() {
   return (
     <figure className={s.figure} data-hero-part="2">
+      <div className={s.stage}>
       <div className={s.browser} aria-hidden="true">
         <div className={s.chrome}><i /><i /><i /><span>clinica-vida.exemplo</span><em>Demonstrativo</em></div>
         <div className={s.viewport}>
@@ -63,8 +64,22 @@ export function HeroShowcase() {
           </div>
         </div>
       </div>
+
+      {/* Projeto real (não fictício): print do dashboard de gestão que construí para uma loja de cartas. */}
+      <div className={s.real}>
+        <div className={s.realChrome}><i /><i /><i /><span>Dashboard sob medida</span><em>Projeto real</em></div>
+        <img
+          src="/dashboard-rocket-tcg.webp"
+          width={1400}
+          height={1392}
+          alt="Dashboard de gestão de uma loja de cartas colecionáveis: faturamento, lucro, despesas, estoque baixo, meta do mês e status de envios."
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      </div>
       <figcaption className="sr-only">
-        Exemplo fictício de site institucional (Clínica Vida), criado para demonstração. Não é cliente.
+        O site de clínica ao fundo é um exemplo fictício (Clínica Vida), criado para demonstração, e não é cliente. O dashboard à frente é um projeto real que desenvolvi.
       </figcaption>
     </figure>
   );
