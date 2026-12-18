@@ -106,7 +106,7 @@ export default function Home() {
             <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
             <div className="section-content">
               <header className="section-heading">
-                <h2 id="examples-title">Exemplos feitos por mim, com empresas fictícias.</h2>
+                <h2 id="examples-title">Exemplos e projetos feitos por mim.</h2>
               </header>
               <Showcase />
             </div>

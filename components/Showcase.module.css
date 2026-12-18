@@ -150,6 +150,21 @@
   --m-side: #101315; --m-hi: #232a2f; --m-card: #1d2226;
 }
 
+.real {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0d0d10;
+}
+.realChrome { flex: none; display: flex; align-items: center; gap: 1.1cqw; height: 4.6cqw; padding: 0 2cqw; background: #17171c; color: #cfcac2; font: 400 1.25cqw/1 var(--font-mono); }
+.realChrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .28; }
+.realChrome span { margin-left: 2cqw; opacity: .7; }
+.real img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
+
 .tilt {
   position: relative;
   transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));

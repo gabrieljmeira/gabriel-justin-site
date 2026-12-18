@@ -1,5 +1,6 @@
 // Authored demonstration concepts. The companies are fictional and are labelled as such
 // on the page; they are not clients, delivered projects or commercial results.
+// The one real project (Rocket TCG dashboard) lives in Showcase.tsx and is labelled "Projeto real".
 export type ConceptKind = "eventos" | "clinica" | "oficina";
 
 export type Concept = {

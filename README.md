@@ -43,7 +43,7 @@ As respostas são incluídas na URL do WhatsApp quando o visitante abre o link, 
 
 ## Demonstrações
 
-As duas páginas /demonstracoes/ são exemplos autorais de organização de conteúdo, claramente identificados. Não são clientes, projetos entregues ou resultados comerciais. Não substituir essa identificação por depoimentos fictícios.
+As duas páginas /demonstracoes/ são exemplos autorais de organização de conteúdo, claramente identificados. Não são clientes, projetos entregues ou resultados comerciais. Não substituir essa identificação por depoimentos fictícios. O único projeto real exibido é o dashboard Rocket TCG (print em `public/dashboard-rocket-tcg.webp`), identificado como "Projeto real" na seção de demonstrações.
 
 ## Segurança e manutenção
 
