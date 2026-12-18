@@ -4615,3 +4615,6 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
   .final-cta-grid .brief-actions { grid-column: 2; grid-row: 1 / span 2; }
   .final-cta-grid .form-note { grid-column: 1; grid-row: 2; }
 }
+
+/* Rodapé: ícone do WhatsApp preenchido (o contorno fino antigo ficava ilegível em 19px). */
+.footer-whatsapp svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
