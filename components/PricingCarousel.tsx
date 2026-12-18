@@ -8,7 +8,7 @@ type Offer = {
   name: string;
   summary: string;
   price: { prefix: string; value: string } | { text: string };
-  priceNote: string;
+  priceNote?: string;
   idealFor: string;
   includes: string[];
   deadline: string;
@@ -25,7 +25,6 @@ function offers(directContact: string): Offer[] {
       name: "Landing page",
       summary: "Uma página para apresentar uma oferta e receber contatos.",
       price: { prefix: "A partir de", value: "600" },
-      priceNote: "Valor final combinado antes do início.",
       idealFor: "Quem quer divulgar um serviço, uma campanha ou um produto e levar o visitante a pedir um orçamento.",
       includes: ["Apresentação da oferta e do que está incluído", "Etapas e condições para contratar", "Botões de contato pelo WhatsApp"],
       deadline: siteDeadline,
@@ -36,7 +35,6 @@ function offers(directContact: string): Offer[] {
       name: "Site institucional",
       summary: "Até cinco páginas para apresentar sua empresa e organizar seus serviços.",
       price: { prefix: "A partir de", value: "1.300" },
-      priceNote: "Valor final combinado antes do início.",
       idealFor: "Empresas que querem mostrar quem são, o que fazem e como falar com elas, em mais de uma página.",
       includes: ["Páginas para empresa, serviços e contato", "Menu de navegação entre as páginas", "Botões de contato pelo WhatsApp"],
       deadline: siteDeadline,
@@ -130,7 +128,7 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
                     <div><small>R$</small><strong>{offer.price.value}</strong></div>
                   </div>
                 )}
-                <p className={s.note}>{offer.priceNote}</p>
+                {offer.priceNote && <p className={s.note}>{offer.priceNote}</p>}
 
                 {offer.cta.external ? (
                   <a className={s.cta} href={offer.cta.href} target="_blank" rel="noreferrer">

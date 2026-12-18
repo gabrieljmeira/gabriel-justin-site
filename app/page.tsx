@@ -102,7 +102,6 @@ export default function Home() {
             <div className="section-content">
               <header className="section-heading">
                 <h2 id="examples-title">Exemplos feitos por mim, com empresas fictícias.</h2>
-                <p>Empresas, painéis e sistemas fictícios, criados para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
               </header>
               <Showcase />
             </div>
