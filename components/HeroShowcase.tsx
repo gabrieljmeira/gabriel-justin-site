@@ -1,14 +1,13 @@
-import Link from "next/link";
 import s from "./HeroShowcase.module.css";
 
 // One large, flat demo site that scrolls slowly inside a browser frame. Everything in it is
-// invented (fictional clinic, names and address) and the caption says so. It is decorative:
-// the caption carries the information for assistive technology.
+// invented (fictional clinic, names and address): the browser bar says "Demonstrativo" and the
+// screen-reader caption spells it out. The frame itself is decorative.
 export function HeroShowcase() {
   return (
     <figure className={s.figure} data-hero-part="2">
       <div className={s.browser} aria-hidden="true">
-        <div className={s.chrome}><i /><i /><i /><span>clinica-vida.exemplo</span></div>
+        <div className={s.chrome}><i /><i /><i /><span>clinica-vida.exemplo</span><em>Demonstrativo</em></div>
         <div className={s.viewport}>
           <div className={s.page}>
             <div className={s.nav}>
@@ -64,9 +63,8 @@ export function HeroShowcase() {
           </div>
         </div>
       </div>
-      <figcaption className={s.caption}>
-        Exemplo fictício de site institucional (Clínica Vida), criado para demonstração. Não é cliente.{" "}
-        <Link href="#demonstracoes">Ver mais exemplos</Link>
+      <figcaption className="sr-only">
+        Exemplo fictício de site institucional (Clínica Vida), criado para demonstração. Não é cliente.
       </figcaption>
     </figure>
   );

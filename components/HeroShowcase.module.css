@@ -11,6 +11,7 @@
 }
 .chrome { display: flex; align-items: center; gap: 1.1cqw; height: 4.4cqw; padding: 0 2cqw; background: var(--c-soft); }
 .chrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .3; }
+.chrome em { margin-left: auto; font: 500 1.3cqw/1 var(--font-sans); font-style: normal; opacity: .6; }
 .chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 1.3cqw/1 ui-monospace, Menlo, monospace; opacity: .75; }
 
 /* The visible window is 66cqw tall; the page is 150cqw, so it scrolls 84cqw. */
@@ -55,5 +56,3 @@
 .footer { margin-top: auto; padding: 3cqw 4cqw; display: flex; justify-content: space-between; align-items: center; background: var(--c-ink); color: #eef6f3; font-size: 1.5cqw; }
 .footer b { font: 700 2.4cqw/1 var(--font-display); }
 
-.caption { margin: 16px 0 0; max-width: 60ch; color: var(--muted); font-size: .9rem; line-height: 1.55; }
-.caption a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
