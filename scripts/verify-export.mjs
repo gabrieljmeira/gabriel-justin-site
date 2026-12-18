@@ -31,7 +31,7 @@ const home = htmlFor("/");
 const priceBlocks = [...home.matchAll(/<div class="pricing-card-price">([\s\S]*?)<\/div><\/div>/g)].map((match) => match[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
 assert.deepEqual(priceBlocks, ["A partir de R$ 600", "A partir de R$ 1.300", "A partir de R$ 700"], "starting prices in pricing cards");
 assert.ok(!home.includes('class="pricing-range"'), "price ranges removed from pricing cards");
-for (const text of ["Valor final e escopo combinados antes do início.", "300/ano", "Pagamento inicial", "Pix", "7 dias úteis", "48h", "Registrado em seu nome", "atendimento online", "Pagamento por Pix ou cartão", "Renovação a partir do 2º ano", "Demonstrativo"])
+for (const text of ["Valor final e escopo combinados antes do início.", "300/ano", "Pagamento inicial", "Pix", "7 dias úteis", "48h", "Registrado em seu nome", "atendimento online", "pagos por Pix", "Renovação a partir do 2º ano", "Demonstrativo"])
   assert.ok(home.toLowerCase().includes(text.toLowerCase()), `business term: ${text}`);
 const json = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(json, "structured data present");

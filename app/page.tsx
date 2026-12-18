@@ -137,7 +137,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt>Renovação a partir do 2º ano</dt>
-                  <dd>R$ 300/ano para domínio e hospedagem. Pagamento por Pix ou cartão.</dd>
+                  <dd>R$ 300/ano para domínio e hospedagem, pagos por Pix.</dd>
                 </div>
                 <div>
                   <dt>Domínio</dt>
