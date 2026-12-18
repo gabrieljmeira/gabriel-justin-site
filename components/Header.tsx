@@ -6,7 +6,6 @@ import { whatsappUrl } from "@/lib/site";
 
 const nav = [
   ["Demonstrações", "#demonstracoes"],
-  ["Serviços", "#servicos"],
   ["Valores", "#valores"],
   ["Processo", "#processo"],
   ["Sobre", "#sobre"],

@@ -15,7 +15,7 @@ export type Concept = {
   headline: string;
   sub: string;
   cta: string;
-  chips: [string, string, string];
+  card: { title: string; rows: [string, string][]; action: string };
 };
 
 export const concepts: Concept[] = [
@@ -25,7 +25,7 @@ export const concepts: Concept[] = [
     url: "bella-eventos.exemplo", brand: "Bella", links: ["Espaço", "Eventos", "Contato"],
     kicker: "Espaço para eventos", headline: "Do primeiro convite ao último brinde.",
     sub: "Aniversários, casamentos e eventos corporativos.", cta: "Pedir orçamento",
-    chips: ["Aniversários", "Casamentos", "Corporativo"],
+    card: { title: "Pedido de orçamento", rows: [["Evento", "Aniversário"], ["Convidados", "Até 60"], ["Data", "12 de maio"]], action: "Enviar pedido" },
   },
   {
     kind: "clinica", name: "Clínica Vida", format: "Site institucional", href: "/demonstracoes/institucional/",
@@ -33,7 +33,7 @@ export const concepts: Concept[] = [
     url: "clinica-vida.exemplo", brand: "Vida", links: ["Serviços", "Equipe", "Contato"],
     kicker: "Clínica", headline: "Marque sua consulta sem fila nem ligação.",
     sub: "Atendimento com hora marcada.", cta: "Agendar consulta",
-    chips: ["Consultas", "Exames", "Retornos"],
+    card: { title: "Horários disponíveis", rows: [["Seg", "09:00"], ["Qua", "14:30"], ["Sex", "10:15"]], action: "Agendar" },
   },
   {
     kind: "oficina", name: "Torque Auto", format: "Landing page", href: "/demonstracoes/landing-page/",
@@ -41,7 +41,7 @@ export const concepts: Concept[] = [
     url: "torque-auto.exemplo", brand: "TORQUE", links: ["Serviços", "Orçamento", "Onde estamos"],
     kicker: "Oficina mecânica", headline: "Orçamento antes de abrir o capô.",
     sub: "Revisão, freios e suspensão.", cta: "Chamar no WhatsApp",
-    chips: ["Revisão", "Freios", "Suspensão"],
+    card: { title: "Peça seu orçamento", rows: [["Carro", "Gol 2016"], ["Serviço", "Freios"], ["Resposta", "WhatsApp"]], action: "Enviar" },
   },
 ];
 

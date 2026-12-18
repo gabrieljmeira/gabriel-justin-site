@@ -20,9 +20,12 @@ export function MockSite({ concept }: { concept: Concept }) {
             <p>{concept.sub}</p>
             <span className={s.btn}>{concept.cta}</span>
           </div>
-          <div className={s.art}><i /><i /><i /></div>
+          <div className={s.art}>
+            <b>{concept.card.title}</b>
+            {concept.card.rows.map(([label, value]) => <p key={label}><span>{label}</span>{value}</p>)}
+            <em>{concept.card.action}</em>
+          </div>
         </div>
-        <ul className={s.chips}>{concept.chips.map((chip) => <li key={chip}>{chip}</li>)}</ul>
       </div>
     </div>
   );

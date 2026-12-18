@@ -155,12 +155,8 @@
 }
 
 @media (min-width: 900px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    align-items: center;
-    gap: 64px;
-  }
-  .title { font-size: clamp(3.2rem, 4.9vw, 5rem); }
+  .grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 56px; }
+  .title { font-size: clamp(3.4rem, 5.6vw, 5.4rem); }
   .copy { gap: 28px; margin-top: 24px; }
   .deadline { margin-top: 24px; }
   .proof {
@@ -176,7 +172,6 @@
 
 @media (min-width: 1180px) {
   .hero.hero { padding-top: 48px; padding-bottom: 80px; }
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 84px; }
   .proof { padding-left: 40px; }
   .value { font-size: 8rem; }
 }
