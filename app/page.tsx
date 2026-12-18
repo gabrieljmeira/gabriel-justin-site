@@ -17,6 +17,17 @@ const directContact = whatsappUrl(
   "Olá, Gabriel! Vi seu site e gostaria de conversar sobre a criação de um site para o meu negócio."
 );
 
+const questionsContact = whatsappUrl(
+  "Olá, Gabriel! Vi seu site e tenho algumas dúvidas antes de iniciar um projeto."
+);
+
+const faq = [
+  { question: "Como funciona o atendimento?", answer: "Tudo pelo WhatsApp. Eu respondo por lá e vou mostrando o andamento do projeto até a entrega." },
+  { question: "Atende empresas de qualquer área?", answer: "Sim. Atendo qualquer empresa que precise de um site, de um dashboard ou de um sistema. Antes de começar, a gente conversa para eu entender o seu negócio e o que o projeto precisa resolver." },
+  { question: "O que preciso enviar para começar?", answer: "O básico é o que o negócio faz, o objetivo do site e os materiais que você já tem, como logo, fotos e textos. Se algo ainda não existir, como a logo, a gente conversa antes de começar para ver o que falta." },
+  { question: "Como sei quanto vai custar o meu projeto?", answer: "Landing pages e sites institucionais partem dos valores da tabela acima. Dashboards e sistemas dependem das funcionalidades, então o valor é definido depois que eu entender a necessidade. Em todos os casos, o valor final e o escopo ficam combinados antes do início." },
+];
+
 export const metadata = { alternates: { canonical: "/" } };
 
 const structuredData = {
@@ -118,7 +129,7 @@ export default function Home() {
               <PricingOffers directContact={directContact} />
 
               <div className="pricing-included">
-                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano. Logo e serviços adicionais não estão incluídos automaticamente; alinhamos os materiais antes do início.</p>
+                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
               </div>
               <div className="commercial-conditions">
                 <article><span>Pagamento inicial</span><strong>Pix</strong><p>Valor final e escopo combinados antes do início.</p></article>
@@ -177,6 +188,36 @@ export default function Home() {
 
               <p className="about-stack"><span>No dia a dia</span> Next.js · React · TypeScript · HTML e CSS</p>
 
+            </div>
+          </div>
+        </section>
+
+        <section className="section-faq reveal-section" id="faq" aria-labelledby="faq-title">
+          <div className="shell editorial-grid">
+            <div className="section-rail">
+              <p className="eyebrow">Dúvidas</p>
+            </div>
+
+            <div className="section-content">
+              <header className="section-heading faq-heading">
+                <h2 id="faq-title">Perguntas frequentes.</h2>
+              </header>
+
+              <div className="faq-list">
+                {faq.map((item, index) => (
+                  <details className="faq-item" key={item.question} open={index === 0}>
+                    <summary>
+                      <strong>{item.question}</strong>
+                      <i aria-hidden="true">+</i>
+                    </summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+
+              <a className="editorial-link faq-contact" href={questionsContact} target="_blank" rel="noreferrer">
+                Tenho outra dúvida <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
