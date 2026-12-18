@@ -10,7 +10,6 @@ import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
 import { MobileCta } from "@/components/MobileCta";
-import { HeroStage } from "@/components/HeroStage";
 import { Showcase } from "@/components/Showcase";
 import desktop from "@/components/DesktopVisuals.module.css";
 
@@ -91,10 +90,10 @@ export default function Home() {
                     Contar meu projeto em 3 etapas
                   </Link>
                 </div>
+
+                <p className="hero-note">Primeiro conceito visual em até 48h. Domínio e hospedagem incluídos no 1º ano.</p>
               </div>
             </div>
-
-            <HeroStage />
           </div>
           </div>
         </section>

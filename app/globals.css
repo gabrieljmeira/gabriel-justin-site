@@ -4713,3 +4713,6 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 
 /* Hero: sem moldura deslocada. */
 .hero-v3 div[data-hero-part="0"] { font-size: .95rem; }
+
+/* Hero só com texto: o título grande é o destaque, os exemplos ficam na seção de demonstrações. */
+.hero-note { margin: 0; color: var(--muted) !important; font-size: .95rem !important; line-height: 1.55; max-width: 52ch; }
