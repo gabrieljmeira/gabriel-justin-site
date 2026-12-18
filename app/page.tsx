@@ -80,6 +80,11 @@ export default function Home() {
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento. Também faço dashboards e sistemas sob medida.
                 </p>
 
+                <p className={hero.fact}>
+                  <strong>48h</strong>
+                  <span>para ver o primeiro conceito visual</span>
+                </p>
+
                 <div className={hero.actions}>
                   <a className="button button-primary button-action" href={directContact} target="_blank" rel="noreferrer">
                     Conversar pelo WhatsApp
