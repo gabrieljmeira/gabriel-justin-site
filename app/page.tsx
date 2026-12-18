@@ -323,6 +323,7 @@ export default function Home() {
                 Ir direto para o WhatsApp
               </a>
             </div>
+            <p className="form-note">Prefere e-mail? <a className="editorial-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
           </div>
           </div>
         </section>

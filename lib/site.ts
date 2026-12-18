@@ -12,6 +12,7 @@ export const SITE = {
   url: siteOrigin(process.env.NEXT_PUBLIC_SITE_URL),
   whatsapp: "5551984402298",
   whatsappDisplay: "+55 51 98440-2298",
+  email: "gabrieljustin1109@gmail.com",
   accent: "#C3E66D",
 };
 export function whatsappUrl(message: string) {
