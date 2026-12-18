@@ -121,7 +121,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading services-heading">
-                <h2 id="services-title">Quatro etapas, uma pessoa só.</h2>
+                <h2 id="services-title">Do desenho à publicação, tudo comigo.</h2>
               </header>
 
               <div className="service-capabilities">
@@ -283,7 +283,7 @@ export default function Home() {
                 </div>
 
                 <div className="about-method">
-                  <p>A apresentação do site parte do seu conteúdo e do objetivo definido.</p>
+                  <p>Começo pelo que você tem a dizer e pelo que o site precisa conseguir.</p>
                 </div>
               </div>
 
@@ -337,7 +337,7 @@ export default function Home() {
           <h2 id="start-title">Conte sobre o site que sua empresa precisa.</h2>
 
           <div className="final-cta-grid">
-            <p>Prepare seu pedido de orçamento.</p>
+            <p>Três perguntas, e a conversa segue no WhatsApp.</p>
             <div className="brief-actions">
               <Link className="button button-primary button-action" href="/projeto/">Contar meu projeto em 3 etapas</Link>
               <a className="button button-secondary button-arrow" href={directContact} target="_blank" rel="noreferrer">
