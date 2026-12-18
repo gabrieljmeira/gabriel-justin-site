@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fragment_Mono, Fraunces, Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Fragment_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { indexable, pageSocial } from "@/lib/seo";
 
-// Fraunces carries the voice (soft, high-contrast serif); Instrument Sans reads the body;
+// Bricolage Grotesque carries the voice (a grotesque with ink-trap character); Instrument Sans reads the body;
 // Fragment Mono is reserved for small labels, numbers and metadata.
-const fraunces = Fraunces({ subsets: ["latin"], axes: ["opsz", "SOFT"], variable: "--font-fraunces", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono-label", display: "swap" });
 const title = "Criação de sites | Gabriel Justin";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#14110e" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${instrument.variable} ${mono.variable}`}>
+    <html lang="pt-BR" className={`${bricolage.variable} ${instrument.variable} ${mono.variable}`}>
       <body><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}</body>
     </html>
   );
