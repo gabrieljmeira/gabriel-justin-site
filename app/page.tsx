@@ -5,7 +5,7 @@ import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { MotionToggle } from "@/components/MotionToggle";
-import { PricingOffers } from "@/components/PricingOffers";
+import { PricingCarousel } from "@/components/PricingCarousel";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
@@ -126,7 +126,7 @@ export default function Home() {
                 <h2 id="pricing-title">Quanto custa.</h2>
               </header>
 
-              <PricingOffers directContact={directContact} />
+              <PricingCarousel directContact={directContact} />
 
               <div className="pricing-included">
                 <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
