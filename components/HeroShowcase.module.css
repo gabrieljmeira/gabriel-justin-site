@@ -14,13 +14,13 @@
 .chrome em { margin-left: auto; font: 500 1.3cqw/1 var(--font-sans); font-style: normal; opacity: .6; }
 .chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 1.3cqw/1 ui-monospace, Menlo, monospace; opacity: .75; }
 
-/* The visible window is 66cqw tall; the page is 150cqw, so it scrolls 84cqw. */
-.viewport { position: relative; height: 66cqw; overflow: hidden; }
+/* The visible window is 60cqw tall; the page is 150cqw, so it scrolls 90cqw. */
+.viewport { position: relative; height: 60cqw; overflow: hidden; }
 .page { height: 150cqw; display: flex; flex-direction: column; }
 :global(html[data-motion="full"]) .page { animation: page-scroll 44s ease-in-out infinite alternate; }
 @keyframes page-scroll {
   0%, 8% { transform: translateY(0); }
-  92%, 100% { transform: translateY(-84cqw); }
+  92%, 100% { transform: translateY(-90cqw); }
 }
 
 .nav { flex: none; height: 6.4cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; font: 500 1.5cqw/1 var(--font-sans); }
