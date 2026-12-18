@@ -44,6 +44,13 @@ const structuredData = {
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
       offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceCurrency: "BRL", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice } },
     })),
+    ...[
+      { name: "Dashboards sob medida", id: "dashboards" },
+      { name: "Sistemas sob medida", id: "sistemas" },
+    ].map((service) => ({
+      "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
+      name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
+    })),
   ],
 };
 

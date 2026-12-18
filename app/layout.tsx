@@ -10,7 +10,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono-label", display: "swap" });
 const title = "Criação de sites | Gabriel Justin";
-const description = "Landing pages e sites institucionais com atendimento online. Primeiro conceito em até 48h e entrega em até 7 dias úteis. Fale com Gabriel.";
+const description = "Landing pages, sites institucionais, dashboards e sistemas com atendimento online. Sites: primeiro conceito em até 48h e entrega em até 7 dias úteis.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url), title, description,
