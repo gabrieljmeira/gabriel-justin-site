@@ -4621,3 +4621,9 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 
 /* Anti-IA: seções de texto em fundo chapado; degradês entre tons quase iguais só criavam faixas. */
 .section-process, .section-about, .section-faq { background: var(--bg) !important; }
+
+/* Sobre: texto corrido em duas frases curtas e linha de ferramentas. */
+.about-method p + p { margin-top: 1em; }
+.about-stack { margin: clamp(28px, 4vw, 44px) 0 0; color: var(--text-soft); font-size: 1.0625rem; }
+.about-stack span { display: block; margin-bottom: 6px; color: var(--muted); font: 400 .78rem/1.4 var(--font-mono-label, monospace); letter-spacing: .08em; text-transform: uppercase; }
+@media (min-width: 760px) { .about-stack span { display: inline; margin: 0 14px 0 0; } }
