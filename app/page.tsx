@@ -17,18 +17,6 @@ const directContact = whatsappUrl(
   "Olá, Gabriel! Vi seu site e gostaria de conversar sobre a criação de um site para o meu negócio."
 );
 
-const questionsContact = whatsappUrl(
-  "Olá, Gabriel! Vi seu site e tenho algumas dúvidas antes de iniciar um projeto."
-);
-
-const faq = [
-  { question: "Quanto tempo leva?", answer: "O primeiro conceito visual chega em até 48h. A entrega do site acontece em até 7 dias úteis, contados depois da confirmação e do envio dos materiais." },
-  { question: "O domínio fica no meu nome?", answer: "Sim. O domínio é registrado em seu nome. Domínio e hospedagem estão incluídos no primeiro ano, e a renovação a partir do 2º ano custa R$ 300/ano." },
-  { question: "Como funciona o pagamento?", answer: "O projeto inicial é pago por Pix. A renovação anual pode ser paga por Pix ou cartão. O valor final e o escopo são combinados antes do início." },
-  { question: "Você faz dashboards e sistemas?", answer: "Sim. Dashboards partem de R$ 700, e o valor aumenta conforme as funcionalidades. Sistemas têm valor conforme a necessidade. Em ambos, o prazo é combinado caso a caso e o valor final é definido antes do início." },
-  { question: "E se eu ainda não tiver logo ou materiais?", answer: "Alinhamos os materiais necessários antes do início. Criação de logo e serviços adicionais não estão incluídos automaticamente." },
-];
-
 export const metadata = { alternates: { canonical: "/" } };
 
 const structuredData = {
@@ -64,7 +52,6 @@ export default function Home() {
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
           <div className={hero.shell}>
           <div className={hero.topline} data-hero-part="0">
-            <span>Gabriel Justin · criação de sites com atendimento online</span>
             <MotionToggle />
           </div>
 
@@ -80,8 +67,6 @@ export default function Home() {
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento.
                 </p>
 
-                <p className="hero-also">Também desenvolvo <a href="#servicos">dashboards e sistemas</a> sob medida.</p>
-
                 <div className={hero.actions}>
                   <a className="button button-primary button-action" href={directContact} target="_blank" rel="noreferrer">
                     Conversar pelo WhatsApp
@@ -90,10 +75,18 @@ export default function Home() {
                     Contar meu projeto em 3 etapas
                   </Link>
                 </div>
-
-                <p className="hero-note">Primeiro conceito visual em até 48h. Domínio e hospedagem incluídos no 1º ano.</p>
               </div>
             </div>
+
+            <aside className="hero-offers" aria-label="O que faço e a partir de quanto">
+              <p className="hero-offers-title">O que faço</p>
+              <ul>
+                <li><a href="#valores"><span>Landing page</span><span>a partir de R$ 600</span></a></li>
+                <li><a href="#valores"><span>Site institucional</span><span>a partir de R$ 1.300</span></a></li>
+                <li><a href="#valores"><span>Dashboard</span><span>a partir de R$ 700</span></a></li>
+                <li><a href="#valores"><span>Sistema</span><span>conforme a necessidade</span></a></li>
+              </ul>
+            </aside>
           </div>
           </div>
         </section>
@@ -107,52 +100,6 @@ export default function Home() {
                 <p>Empresas, painéis e sistemas fictícios, criados para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
               </header>
               <Showcase />
-            </div>
-          </div>
-        </section>
-
-        <section className="section-base section-services reveal-section" id="servicos" aria-labelledby="services-title">
-          <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Serviços</p>
-            </div>
-
-            <div className="section-content">
-              <header className="section-heading services-heading">
-                <h2 id="services-title">Design, código e publicação ficam comigo.</h2>
-              </header>
-
-              <div className="service-capabilities">
-                <article>
-                  <h3>Direção visual</h3>
-                  <p>Parto do seu conteúdo e do seu objetivo para definir como o site vai parecer.</p>
-                </article>
-                <article>
-                  <h3>Desenvolvimento responsivo</h3>
-                  <p>As páginas funcionam bem no celular e no computador.</p>
-                </article>
-                <article>
-                  <h3>Botões de contato</h3>
-                  <p>Integro os botões de contato ao WhatsApp.</p>
-                </article>
-                <article>
-                  <h3>Publicação</h3>
-                  <p>Configuro domínio e hospedagem e publico o site.</p>
-                </article>
-              </div>
-
-              <div className="also-built">
-                <p>Também desenvolvo</p>
-                <article>
-                  <h3>Dashboards</h3>
-                  <p>Painéis para acompanhar os números do seu negócio em um só lugar.</p>
-                </article>
-                <article>
-                  <h3>Sistemas</h3>
-                  <p>Sistemas sob medida para organizar processos da sua empresa.</p>
-                </article>
-                <p className="also-note">Dashboards a partir de R$ 700 e sistemas conforme a necessidade. <a className="editorial-link" href="#valores">Ver valores</a></p>
-              </div>
             </div>
           </div>
         </section>
@@ -171,7 +118,7 @@ export default function Home() {
               <PricingOffers directContact={directContact} />
 
               <div className="pricing-included">
-                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano. Em todos os serviços, escopo e valor final são combinados antes do início.</p>
+                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano. Logo e serviços adicionais não estão incluídos automaticamente; alinhamos os materiais antes do início.</p>
               </div>
               <div className="commercial-conditions">
                 <article><span>Pagamento inicial</span><strong>Pix</strong><p>Valor final e escopo combinados antes do início.</p></article>
@@ -224,42 +171,12 @@ export default function Home() {
 
                 <div className="about-method">
                   <p>Faço sites há cerca de um ano e atendo empresas de qualquer área que precisem de um site ou de um sistema. Falo com você pelo WhatsApp e vou mostrando o andamento até a entrega.</p>
-                  <p>Meu cuidado é com o acabamento e com o prazo: o primeiro conceito chega em até 48h.</p>
+                  <p>Meu cuidado é com o acabamento e com o prazo.</p>
                 </div>
               </div>
 
               <p className="about-stack"><span>No dia a dia</span> Next.js · React · TypeScript · HTML e CSS</p>
 
-            </div>
-          </div>
-        </section>
-
-        <section className="section-faq reveal-section" id="faq" aria-labelledby="faq-title">
-          <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Dúvidas</p>
-            </div>
-
-            <div className="section-content">
-              <header className="section-heading faq-heading">
-                <h2 id="faq-title">Perguntas frequentes.</h2>
-              </header>
-
-              <div className="faq-list">
-                {faq.map((item) => (
-                  <details className="faq-item" key={item.question}>
-                    <summary>
-                      <strong>{item.question}</strong>
-                      <i aria-hidden="true">+</i>
-                    </summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
-
-              <a className="editorial-link faq-contact" href={questionsContact} target="_blank" rel="noreferrer">
-                Tenho outra dúvida <span aria-hidden="true">↗</span>
-              </a>
             </div>
           </div>
         </section>

@@ -155,7 +155,8 @@
 }
 
 @media (min-width: 900px) {
-  .title { font-size: clamp(4rem, 7.2vw, 7rem); }
+  .grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 56px; }
+  .title { font-size: clamp(3.4rem, 5.6vw, 5.4rem); }
   .copy { gap: 28px; margin-top: 24px; }
   .deadline { margin-top: 24px; }
   .proof {
