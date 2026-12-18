@@ -5,6 +5,7 @@ import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { MotionToggle } from "@/components/MotionToggle";
+import { FaqList } from "@/components/FaqList";
 import { PricingCarousel } from "@/components/PricingCarousel";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
@@ -180,12 +181,12 @@ export default function Home() {
 
               <div className="about-copy-grid">
                 <div className="about-lead">
-                  <p>Sou Gabriel Justin, do Rio Grande do Sul, e cuido do seu projeto até a publicação.</p>
+                  <p>Do primeiro contato à publicação, você fala direto comigo.</p>
                 </div>
 
                 <div className="about-method">
-                  <p>Faço sites há cerca de um ano e atendo empresas de qualquer área que precisem de um site ou de um sistema. Falo com você pelo WhatsApp e vou mostrando o andamento até a entrega.</p>
-                  <p>Meu cuidado é com o acabamento e com o prazo.</p>
+                  <p>Atendo empresas de qualquer área que precisem de um site ou de um sistema. A conversa é toda pelo WhatsApp, e eu vou mostrando o andamento até a entrega.</p>
+                  <p>Trabalho com sites há cerca de um ano, aqui do Rio Grande do Sul. Meu cuidado é com o acabamento e com o prazo.</p>
                 </div>
               </div>
 
@@ -206,17 +207,7 @@ export default function Home() {
                 <h2 id="faq-title">Perguntas frequentes.</h2>
               </header>
 
-              <div className="faq-list">
-                {faq.map((item, index) => (
-                  <details className="faq-item" key={item.question} open={index === 0}>
-                    <summary>
-                      <strong>{item.question}</strong>
-                      <i aria-hidden="true">+</i>
-                    </summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
+              <FaqList items={faq} />
 
               <a className="editorial-link faq-contact" href={questionsContact} target="_blank" rel="noreferrer">
                 Tenho outra dúvida <span aria-hidden="true">↗</span>

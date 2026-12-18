@@ -4704,3 +4704,4 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 @media (min-width: 760px) {
   .terms > div { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; align-items: baseline; }
 }
+.faq-untyped { color: transparent; }
