@@ -36,7 +36,9 @@ for (const text of ["Valor final e escopo combinados antes do início.", "300/an
 const json = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(json, "structured data present");
 const schema = JSON.parse(json[1]);
-assert.equal(schema["@graph"].filter((item) => item["@type"] === "Service").length, 2);
+const services = schema["@graph"].filter((item) => item["@type"] === "Service");
+assert.equal(services.length, 4);
+assert.deepEqual(services.filter((item) => item.offers).map((item) => item.offers.priceSpecification.minPrice).sort((a, b) => a - b), [600, 1000], "only landing page and institutional carry a price; dashboards and systems have none");
 assert.ok(!home.includes("data-count"), "fixed offer is not a counter");
 const sitemap = readFileSync("out/sitemap.xml", "utf8");
 assert.equal((sitemap.match(/<loc>/g) ?? []).length, indexable ? 1 : 0);
