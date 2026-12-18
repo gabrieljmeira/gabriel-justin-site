@@ -44,3 +44,42 @@ export const concepts: Concept[] = [
     chips: ["Revisão", "Freios", "Suspensão"],
   },
 ];
+
+// Dashboards and systems. Every figure and name below is invented sample data; the page labels
+// these as fictional demonstrations, never as client work or measured results.
+export type AppConcept = {
+  kind: "dashboard" | "sistema";
+  name: string;
+  format: "Dashboard" | "Sistema";
+  direction: string;
+  url: string;
+  brand: string;
+  nav: [string, string, string, string];
+  title: string;
+  action: string;
+  kpis: [string, string][];
+  bars: number[];
+  rows: [string, string, "aberto" | "andamento" | "pronto"][];
+  statusLabels: [string, string, string];
+};
+
+export const appConcepts: AppConcept[] = [
+  {
+    kind: "dashboard", name: "Pulso", format: "Dashboard",
+    direction: "Os números do negócio em uma tela: poucos indicadores, um gráfico claro e nada que distraia.",
+    url: "pulso.exemplo", brand: "Pulso", nav: ["Visão geral", "Vendas", "Clientes", "Relatórios"],
+    title: "Visão geral", action: "Exportar",
+    kpis: [["Pedidos", "128"], ["Ticket médio", "R$ 94"], ["Retorno", "37%"]],
+    bars: [38, 52, 44, 66, 58, 79, 72],
+    rows: [], statusLabels: ["", "", ""],
+  },
+  {
+    kind: "sistema", name: "Ordem", format: "Sistema",
+    direction: "Um sistema para organizar pedidos do início ao fim, com o status de cada um visível de relance.",
+    url: "ordem.exemplo", brand: "Ordem", nav: ["Pedidos", "Clientes", "Agenda", "Equipe"],
+    title: "Pedidos", action: "Novo pedido",
+    kpis: [], bars: [],
+    rows: [["#1042", "Ana M.", "aberto"], ["#1041", "Carlos R.", "andamento"], ["#1040", "Studio Lume", "andamento"], ["#1039", "Beatriz S.", "pronto"], ["#1038", "Mercado Sol", "pronto"]],
+    statusLabels: ["Aberto", "Em andamento", "Pronto"],
+  },
+];

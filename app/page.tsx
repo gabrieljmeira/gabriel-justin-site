@@ -94,8 +94,8 @@ export default function Home() {
             <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
             <div className="section-content">
               <header className="section-heading">
-                <h2 id="examples-title">Três conceitos que eu mesmo desenhei.</h2>
-                <p>Empresas fictícias, criadas para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
+                <h2 id="examples-title">Conceitos que eu mesmo desenhei.</h2>
+                <p>Empresas, painéis e sistemas fictícios, criados para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
               </header>
               <Showcase />
             </div>
