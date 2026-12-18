@@ -13,7 +13,7 @@ export const SITE = {
   whatsapp: "5551984402298",
   whatsappDisplay: "+55 51 98440-2298",
   email: "gabrieljustin1109@gmail.com",
-  accent: "#C3E66D",
+  accent: "#FF6B3D",
 };
 export function whatsappUrl(message: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;

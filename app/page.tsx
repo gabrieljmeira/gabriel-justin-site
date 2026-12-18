@@ -8,7 +8,6 @@ import { MotionToggle } from "@/components/MotionToggle";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
-import { DesktopOrbs } from "@/components/DesktopOrbs";
 import { MobileCta } from "@/components/MobileCta";
 import { DeadlineCounter } from "@/components/DeadlineCounter";
 import desktop from "@/components/DesktopVisuals.module.css";
@@ -51,7 +50,6 @@ export default function Home() {
       <HeroEntrance />
       <SmoothScroll />
       <main id="conteudo" tabIndex={-1} className={desktop.page}>
-        <DesktopOrbs />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
           <div className={hero.shell}>
@@ -106,20 +104,20 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading services-heading">
-                <h2 id="services-title">Do planejamento à publicação.</h2>
+                <h2 id="services-title">Quatro etapas, uma pessoa só.</h2>
               </header>
 
               <div className="service-capabilities">
                 <article>
                   <h3>Direção visual</h3>
-                  <p>Organizo o conteúdo e a apresentação do site.</p>
+                  <p>Parto do seu conteúdo e do seu objetivo para definir como o site vai parecer.</p>
                 </article>
                 <article>
                   <h3>Desenvolvimento responsivo</h3>
-                  <p>Adapto as páginas para celular e computador.</p>
+                  <p>As páginas funcionam bem no celular e no computador.</p>
                 </article>
                 <article>
-                  <h3>Contato e conversão</h3>
+                  <h3>Botões de contato</h3>
                   <p>Integro os botões de contato ao WhatsApp.</p>
                 </article>
                 <article>
@@ -152,7 +150,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading pricing-heading">
-                <h2 id="pricing-title">Investimento claro antes de começar.</h2>
+                <h2 id="pricing-title">Quanto custa, antes de começar.</h2>
               </header>
 
               <div className="pricing-cards">
