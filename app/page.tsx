@@ -5,6 +5,7 @@ import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { MotionToggle } from "@/components/MotionToggle";
+import { PricingOffers } from "@/components/PricingOffers";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
@@ -25,7 +26,7 @@ const faq = [
   { question: "Quanto tempo leva?", answer: "O primeiro conceito visual chega em até 48h. A entrega do site acontece em até 7 dias úteis, contados depois da confirmação e do envio dos materiais." },
   { question: "O domínio fica no meu nome?", answer: "Sim. O domínio é registrado em seu nome. Domínio e hospedagem estão incluídos no primeiro ano, e a renovação a partir do 2º ano custa R$ 300/ano." },
   { question: "Como funciona o pagamento?", answer: "O projeto inicial é pago por Pix. A renovação anual pode ser paga por Pix ou cartão. O valor final e o escopo são combinados antes do início." },
-  { question: "Você faz dashboards e sistemas?", answer: "Sim. Valores e prazos de dashboards e sistemas são combinados caso a caso, depois de uma conversa sobre o que você precisa." },
+  { question: "Você faz dashboards e sistemas?", answer: "Sim. Dashboards partem de R$ 700, e o valor aumenta conforme as funcionalidades. Sistemas têm valor conforme a necessidade. Em ambos, o prazo é combinado caso a caso e o valor final é definido antes do início." },
   { question: "E se eu ainda não tiver logo ou materiais?", answer: "Alinhamos os materiais necessários antes do início. Criação de logo e serviços adicionais não estão incluídos automaticamente." },
 ];
 
@@ -38,19 +39,17 @@ const structuredData = {
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "pt-BR", publisher: { "@id": `${SITE.url}/#gabriel` } },
     ...[
       { name: "Landing page profissional", id: "landing-page", minPrice: 600 },
-      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000 },
+      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1300 },
+      { name: "Dashboards sob medida", id: "dashboards", minPrice: 700 },
     ].map((service) => ({
       "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
       offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceCurrency: "BRL", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice } },
     })),
-    ...[
-      { name: "Dashboards sob medida", id: "dashboards" },
-      { name: "Sistemas sob medida", id: "sistemas" },
-    ].map((service) => ({
-      "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
-      name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
-    })),
+    {
+      "@type": "Service", "@id": `${SITE.url}/#sistemas`,
+      name: "Sistemas sob medida", provider: { "@id": `${SITE.url}/#gabriel` },
+    },
   ],
 };
 
@@ -153,7 +152,7 @@ export default function Home() {
                   <h3>Sistemas</h3>
                   <p>Sistemas sob medida para organizar processos da sua empresa.</p>
                 </article>
-                <p className="also-note">Valores e prazos de dashboards e sistemas são combinados caso a caso. <a className="editorial-link" href={directContact} target="_blank" rel="noreferrer">Conversar pelo WhatsApp</a></p>
+                <p className="also-note">Dashboards a partir de R$ 700 e sistemas conforme a necessidade. <a className="editorial-link" href="#valores">Ver valores</a></p>
               </div>
             </div>
           </div>
@@ -170,68 +169,10 @@ export default function Home() {
                 <h2 id="pricing-title">Quanto custa, antes de começar.</h2>
               </header>
 
-              <div className="pricing-cards">
-                <article className="pricing-card">
-                  <div className="pricing-card-top">
-                    <div>
-                      <h3>Landing page</h3>
-                    </div>
-                  </div>
-
-                  <p className="pricing-card-summary">
-                    Uma página para apresentar uma oferta e receber contatos.
-                  </p>
-
-                  <div className="pricing-card-price">
-                    <span>A partir de</span>
-                    <div><small>R$</small><strong>600</strong></div>
-                  </div>
-
-                  <div className="pricing-card-section">
-                    <ul>
-                      <li>Apresentação da oferta e do que está incluído</li>
-                      <li>Etapas e condições para contratar</li>
-                      <li>Botões de contato pelo WhatsApp</li>
-                    </ul>
-                  </div>
-
-                  <Link className="pricing-card-cta" href="/projeto/?formato=landing-page">
-                    Solicitar orçamento <span aria-hidden="true">→</span>
-                  </Link>
-                </article>
-
-                <article className="pricing-card pricing-card-institutional">
-                  <div className="pricing-card-top">
-                    <div>
-                      <h3>Site institucional</h3>
-                    </div>
-                  </div>
-
-                  <p className="pricing-card-summary">
-                    Até cinco páginas para apresentar sua empresa e organizar seus serviços.
-                  </p>
-
-                  <div className="pricing-card-price">
-                    <span>A partir de</span>
-                    <div><small>R$</small><strong>1.000</strong></div>
-                  </div>
-
-                  <div className="pricing-card-section">
-                    <ul>
-                      <li>Páginas para empresa, serviços e contato</li>
-                      <li>Menu de navegação entre as páginas</li>
-                      <li>Botões de contato pelo WhatsApp</li>
-                    </ul>
-                  </div>
-
-                  <Link className="pricing-card-cta" href="/projeto/?formato=institucional">
-                    Solicitar orçamento <span aria-hidden="true">→</span>
-                  </Link>
-                </article>
-              </div>
+              <PricingOffers directContact={directContact} />
 
               <div className="pricing-included">
-                <p>Nos dois formatos: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
+                <p>Nos sites: design personalizado e responsivo, domínio e hospedagem por 1 ano. Em todos os serviços, escopo e valor final são combinados antes do início.</p>
               </div>
               <div className="commercial-conditions">
                 <article><span>Pagamento inicial</span><strong>Pix</strong><p>Valor final e escopo combinados antes do início.</p></article>
