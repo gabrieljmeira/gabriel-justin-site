@@ -279,13 +279,16 @@ export default function Home() {
 
               <div className="about-copy-grid">
                 <div className="about-lead">
-                  <p>Sou Gabriel Justin e cuido do seu projeto até a publicação.</p>
+                  <p>Sou Gabriel Justin, do Rio Grande do Sul, e cuido do seu projeto até a publicação.</p>
                 </div>
 
                 <div className="about-method">
-                  <p>Começo pelo que você tem a dizer e pelo que o site precisa conseguir.</p>
+                  <p>Faço sites há cerca de um ano e atendo empresas de qualquer área que precisem de um site ou de um sistema. Falo com você pelo WhatsApp e vou mostrando o andamento até a entrega.</p>
+                  <p>Meu cuidado é com o acabamento e com o prazo: o primeiro conceito chega em até 48h.</p>
                 </div>
               </div>
+
+              <p className="about-stack"><span>No dia a dia</span> Next.js · React · TypeScript · HTML e CSS</p>
 
               <dl className="about-facts">
                 <div><dt>48h</dt><dd>Primeiro conceito visual</dd></div>
