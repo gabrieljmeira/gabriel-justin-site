@@ -25,7 +25,7 @@ const faq = [
   { question: "Quanto tempo leva?", answer: "O primeiro conceito visual chega em até 48h. A entrega do site acontece em até 7 dias úteis, contados depois da confirmação e do envio dos materiais." },
   { question: "O domínio fica no meu nome?", answer: "Sim. O domínio é registrado em seu nome. Domínio e hospedagem estão incluídos no primeiro ano, e a renovação a partir do 2º ano custa R$ 300/ano." },
   { question: "Como funciona o pagamento?", answer: "O projeto inicial é pago por Pix. A renovação anual pode ser paga por Pix ou cartão. O valor final e o escopo são combinados antes do início." },
-  { question: "Você faz dashboards e sistemas?", answer: "Sim. Valores e prazos de dashboards e sistemas são combinados caso a caso, depois de uma conversa sobre o que você precisa." },
+  { question: "Você faz dashboards e sistemas?", answer: "Sim. Dashboards partem de R$ 700, e o valor aumenta conforme as funcionalidades. Sistemas têm valor conforme a necessidade. Em ambos, o prazo é combinado caso a caso e o valor final é definido antes do início." },
   { question: "E se eu ainda não tiver logo ou materiais?", answer: "Alinhamos os materiais necessários antes do início. Criação de logo e serviços adicionais não estão incluídos automaticamente." },
 ];
 
@@ -38,19 +38,17 @@ const structuredData = {
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "pt-BR", publisher: { "@id": `${SITE.url}/#gabriel` } },
     ...[
       { name: "Landing page profissional", id: "landing-page", minPrice: 600 },
-      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000 },
+      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1300 },
+      { name: "Dashboards sob medida", id: "dashboards", minPrice: 700 },
     ].map((service) => ({
       "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
       offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceCurrency: "BRL", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice } },
     })),
-    ...[
-      { name: "Dashboards sob medida", id: "dashboards" },
-      { name: "Sistemas sob medida", id: "sistemas" },
-    ].map((service) => ({
-      "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
-      name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
-    })),
+    {
+      "@type": "Service", "@id": `${SITE.url}/#sistemas`,
+      name: "Sistemas sob medida", provider: { "@id": `${SITE.url}/#gabriel` },
+    },
   ],
 };
 
@@ -153,7 +151,7 @@ export default function Home() {
                   <h3>Sistemas</h3>
                   <p>Sistemas sob medida para organizar processos da sua empresa.</p>
                 </article>
-                <p className="also-note">Valores e prazos de dashboards e sistemas são combinados caso a caso. <a className="editorial-link" href={directContact} target="_blank" rel="noreferrer">Conversar pelo WhatsApp</a></p>
+                <p className="also-note">Dashboards a partir de R$ 700 e sistemas conforme a necessidade. <a className="editorial-link" href="#valores">Ver valores</a></p>
               </div>
             </div>
           </div>
@@ -213,7 +211,7 @@ export default function Home() {
 
                   <div className="pricing-card-price">
                     <span>A partir de</span>
-                    <div><small>R$</small><strong>1.000</strong></div>
+                    <div><small>R$</small><strong>1.300</strong></div>
                   </div>
 
                   <div className="pricing-card-section">
@@ -231,7 +229,46 @@ export default function Home() {
               </div>
 
               <div className="pricing-included">
-                <p>Nos dois formatos: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
+                <p>Nos dois formatos de site: design personalizado e responsivo, domínio e hospedagem por 1 ano.</p>
+              </div>
+
+              <p className="pricing-subhead">Sob medida</p>
+              <div className="pricing-cards pricing-cards-custom">
+                <article className="pricing-card">
+                  <div className="pricing-card-top"><div><h3>Dashboard</h3></div></div>
+                  <p className="pricing-card-summary">Painéis para acompanhar os números do seu negócio em um só lugar.</p>
+                  <div className="pricing-card-price">
+                    <span>A partir de</span>
+                    <div><small>R$</small><strong>700</strong></div>
+                  </div>
+                  <div className="pricing-card-section">
+                    <ul>
+                      <li>O valor aumenta conforme as funcionalidades</li>
+                      <li>Escopo e valor final combinados antes do início</li>
+                    </ul>
+                  </div>
+                  <a className="pricing-card-cta" href={directContact} target="_blank" rel="noreferrer">
+                    Conversar sobre dashboard <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
+
+                <article className="pricing-card">
+                  <div className="pricing-card-top"><div><h3>Sistema</h3></div></div>
+                  <p className="pricing-card-summary">Sistemas sob medida para organizar processos da sua empresa.</p>
+                  <div className="pricing-card-quote">
+                    <span>Valor</span>
+                    <strong>Conforme a necessidade</strong>
+                  </div>
+                  <div className="pricing-card-section">
+                    <ul>
+                      <li>Valor definido depois de entender o que você precisa</li>
+                      <li>Escopo e valor final combinados antes do início</li>
+                    </ul>
+                  </div>
+                  <a className="pricing-card-cta" href={directContact} target="_blank" rel="noreferrer">
+                    Conversar sobre sistema <span aria-hidden="true">↗</span>
+                  </a>
+                </article>
               </div>
               <div className="commercial-conditions">
                 <article><span>Pagamento inicial</span><strong>Pix</strong><p>Valor final e escopo combinados antes do início.</p></article>

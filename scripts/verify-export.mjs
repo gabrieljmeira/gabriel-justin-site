@@ -29,7 +29,7 @@ for (const route of routes) {
 }
 const home = htmlFor("/");
 const priceBlocks = [...home.matchAll(/<div class="pricing-card-price">([\s\S]*?)<\/div><\/div>/g)].map((match) => match[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
-assert.deepEqual(priceBlocks, ["A partir de R$ 600", "A partir de R$ 1.000"], "starting prices in pricing cards");
+assert.deepEqual(priceBlocks, ["A partir de R$ 600", "A partir de R$ 1.300", "A partir de R$ 700"], "starting prices in pricing cards");
 assert.ok(!home.includes('class="pricing-range"'), "price ranges removed from pricing cards");
 for (const text of ["Valor final e escopo combinados antes do início.", "300/ano", "Pagamento inicial", "Pix", "7 dias úteis", "48h", "Registrado em seu nome", "atendimento online", "Pagamento por Pix ou cartão", "Renovação a partir do 2º ano", "Demonstrativo"])
   assert.ok(home.toLowerCase().includes(text.toLowerCase()), `business term: ${text}`);
@@ -38,7 +38,7 @@ assert.ok(json, "structured data present");
 const schema = JSON.parse(json[1]);
 const services = schema["@graph"].filter((item) => item["@type"] === "Service");
 assert.equal(services.length, 4);
-assert.deepEqual(services.filter((item) => item.offers).map((item) => item.offers.priceSpecification.minPrice).sort((a, b) => a - b), [600, 1000], "only landing page and institutional carry a price; dashboards and systems have none");
+assert.deepEqual(services.filter((item) => item.offers).map((item) => item.offers.priceSpecification.minPrice).sort((a, b) => a - b), [600, 700, 1300], "landing page, dashboards and institutional carry a starting price; systems have none");
 assert.ok(!home.includes("data-count"), "fixed offer is not a counter");
 const sitemap = readFileSync("out/sitemap.xml", "utf8");
 assert.equal((sitemap.match(/<loc>/g) ?? []).length, indexable ? 1 : 0);

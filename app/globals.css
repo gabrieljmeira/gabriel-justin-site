@@ -4627,3 +4627,10 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .about-stack { margin: clamp(28px, 4vw, 44px) 0 0; color: var(--text-soft); font-size: 1.0625rem; }
 .about-stack span { display: block; margin-bottom: 6px; color: var(--muted); font: 400 .78rem/1.4 var(--font-mono-label, monospace); letter-spacing: .08em; text-transform: uppercase; }
 @media (min-width: 760px) { .about-stack span { display: inline; margin: 0 14px 0 0; } }
+
+/* Valores: linha "sob medida" (dashboards e sistemas). */
+.pricing-subhead { margin: clamp(48px, 6vw, 72px) 0 20px; font: 400 .78rem/1.4 var(--font-mono-label, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pricing-cards-custom { margin-top: 0; }
+.pricing-card-quote { display: grid; gap: 10px; margin-block: 36px 0; }
+.pricing-card-quote span { font: 400 .78rem/1.4 var(--font-mono-label, monospace); color: var(--muted); }
+.pricing-card-quote strong { font: 600 clamp(1.7rem, 3vw, 2.4rem)/1.05 var(--font-display); letter-spacing: -.025em; color: var(--text); }
