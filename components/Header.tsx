@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { whatsappUrl } from "@/lib/site";
 
 const nav = [
+  ["Demonstrações", "#demonstracoes"],
   ["Serviços", "#servicos"],
   ["Valores", "#valores"],
-  ["Demonstrações", "#demonstracoes"],
   ["Processo", "#processo"],
   ["Sobre", "#sobre"],
 ] as const;

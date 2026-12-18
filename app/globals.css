@@ -4521,3 +4521,44 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .pricing-included { margin-top: clamp(40px, 5vw, 56px); }
 .pricing-card-price strong { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .final-cta h2 { letter-spacing: -.02em; }
+
+/* ==========================================================================
+   V7 · RITMO
+   Escuro → papel → azul. Cada faixa reescreve só os tokens, o resto herda.
+   ========================================================================== */
+
+/* Demonstrações: logo depois do hero, no fundo mais profundo. */
+.section-showcase { --bg: var(--bg-deep); background: var(--bg-deep); padding-top: clamp(72px, 8vw, 112px); }
+.section-showcase .section-heading > p { color: var(--text-soft); font-size: 1rem; max-width: 52ch; }
+
+/* Valores: tabela impressa em papel. */
+.section-pricing {
+  --bg: #f3ede0; --bg-deep: #e9e1d0; --surface: #ece4d2; --surface-2: #e4dbc7;
+  --text: #16120d; --text-soft: #3a3228; --muted: #5a5143; --muted-2: #6b6150;
+  --line: #c4b79d; --line-soft: #d6cab3; --accent: #2a4fc0;
+  background: var(--bg);
+  color: var(--text);
+}
+.section-pricing .pricing-card { border-top-color: var(--text) !important; }
+.section-pricing .pricing-card-price strong { color: var(--text); }
+.section-pricing .button-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* CTA final: faixa azul, texto tinta. */
+.final-cta {
+  --bg: #6f9bff; --bg-deep: #6f9bff; --text: #14110e; --text-soft: #14110e;
+  --muted: #1c2547; --muted-2: #27305a; --line: rgba(20, 17, 14, .45); --accent: #14110e;
+  background: var(--bg);
+  color: var(--text);
+}
+.final-cta h2 { color: var(--text); }
+.final-cta .button-primary { color: #6f9bff; }
+.final-cta .button-primary:hover { background: #fff; border-color: #fff; color: #14110e; }
+.final-cta .editorial-link { color: var(--text); }
+.final-cta .form-note { color: var(--muted); }
+
+/* Sobre: a frase é o conteúdo, então ela ganha escala. */
+.about-lead p { font-size: clamp(1.9rem, 3.6vw, 3.1rem); max-width: 22ch; line-height: 1.12; letter-spacing: -.026em; font-weight: 520; }
+.about-method p { font-size: 1.0625rem; color: var(--text-soft); }
+
+/* Hero: respiro e peso. */
+.hero-v3 { padding-bottom: clamp(88px, 9vw, 120px); }

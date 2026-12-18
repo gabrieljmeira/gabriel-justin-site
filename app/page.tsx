@@ -9,7 +9,8 @@ import { ProcessStepper } from "@/components/ProcessStepper";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
 import { MobileCta } from "@/components/MobileCta";
-import { DeadlineCounter } from "@/components/DeadlineCounter";
+import { HeroStage } from "@/components/HeroStage";
+import { Showcase } from "@/components/Showcase";
 import desktop from "@/components/DesktopVisuals.module.css";
 
 const directContact = whatsappUrl(
@@ -81,18 +82,21 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className={hero.proof} aria-label="Prazo do primeiro conceito visual" data-hero-part="2">
-              <p className={hero.kicker}>Primeiro conceito visual</p>
-              <div className={hero.proofMain}>
-                <DeadlineCounter className={hero.value} numberClassName={hero.counter} />
-                <p className={hero.side}>
-                  Domínio + hospedagem
-                  <br />
-                  incluídos no 1º ano
-                </p>
-              </div>
-            </aside>
+            <HeroStage />
           </div>
+          </div>
+        </section>
+
+        <section className="section-base section-showcase reveal-section" id="demonstracoes" aria-labelledby="examples-title">
+          <div className="shell editorial-grid">
+            <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
+            <div className="section-content">
+              <header className="section-heading">
+                <h2 id="examples-title">Três conceitos que eu mesmo desenhei.</h2>
+                <p>Empresas fictícias, criadas para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
+              </header>
+              <Showcase />
+            </div>
           </div>
         </section>
 
@@ -124,19 +128,6 @@ export default function Home() {
                   <h3>Publicação</h3>
                   <p>Configuro domínio e hospedagem e publico o site.</p>
                 </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section-base reveal-section" id="demonstracoes" aria-labelledby="examples-title">
-          <div className="shell editorial-grid">
-            <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
-            <div className="section-content">
-              <header className="section-heading"><h2 id="examples-title">Veja como o conteúdo pode ser organizado.</h2></header>
-              <div className="format-list">
-                <article className="format-row"><div><h3>Landing page</h3><p>Oferta, funcionamento e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/landing-page/">Ver estrutura <span aria-hidden="true">→</span></Link></article>
-                <article className="format-row"><div><h3>Site institucional</h3><p>Empresa, serviços e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/institucional/">Ver estrutura <span aria-hidden="true">→</span></Link></article>
               </div>
             </div>
           </div>
