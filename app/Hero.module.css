@@ -155,8 +155,11 @@
 }
 
 @media (min-width: 900px) {
-  .grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 56px; }
-  .title { font-size: clamp(3.4rem, 5.6vw, 5.4rem); }
+  .hero.hero { overflow-x: clip; }
+  .grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; gap: 48px; }
+  /* O navegador sangra até a borda direita da tela. */
+  .grid > figure { margin-right: calc((100vw - min(100vw - 64px, var(--max))) / -2); }
+  .title { font-size: clamp(3rem, 4.6vw, 4.6rem); }
   .copy { gap: 28px; margin-top: 24px; }
   .deadline { margin-top: 24px; }
   .proof {

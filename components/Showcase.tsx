@@ -27,7 +27,6 @@ export function Showcase() {
             <span className={s.tag}>Demonstrativo · {concept.format}</span>
             <h3>{concept.name}</h3>
             <p>{concept.direction}</p>
-            <p className={s.note}>Dados de exemplo, inventados para esta demonstração.</p>
           </div>
         </article>
       ))}

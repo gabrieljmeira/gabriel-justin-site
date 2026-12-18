@@ -8,8 +8,6 @@ import { pageSocial } from "@/lib/seo";
 const examples = {
   "landing-page": {
     title: "Demonstração de landing page",
-    headline: "Uma oferta clara, um contato fácil.",
-    intro: "Uma única página que apresenta o serviço e leva a pessoa ao contato. Estes dois conceitos usam a mesma estrutura com direções visuais bem diferentes.",
     kinds: ["eventos", "oficina"] as ConceptKind[],
     structureTitle: "Como a página é organizada",
     structure: [
@@ -22,8 +20,6 @@ const examples = {
   },
   institucional: {
     title: "Demonstração de site institucional",
-    headline: "Sua empresa organizada para ser encontrada.",
-    intro: "O conteúdo distribuído em até cinco páginas, com menu para navegar entre elas e o contato sempre à vista.",
     kinds: ["clinica"] as ConceptKind[],
     structureTitle: "Como o site é organizado",
     structure: [
@@ -60,20 +56,17 @@ export default async function ExamplePage({ params }: { params: Promise<{ tipo: 
       </header>
 
       <div className="demo-intro">
-        <p className="eyebrow">{example.title}</p>
-        <h1>{example.headline}</h1>
-        <p>{example.intro}</p>
+        <h1>{example.title}</h1>
       </div>
 
       <div className="demo-mocks" data-count={shown.length}>
         {shown.map((concept) => (
           <figure key={concept.kind}>
             <MockSite concept={concept} />
-            <figcaption><b>{concept.name}</b> · {concept.direction}</figcaption>
+            <figcaption>Demonstrativo · <b>{concept.name}</b></figcaption>
           </figure>
         ))}
       </div>
-      <p className="demo-note">Empresas e textos de exemplo, criados para esta demonstração. Não são clientes nem projetos entregues.</p>
 
       <section className="demo-structure" aria-labelledby="structure-title">
         <h2 id="structure-title">{example.structureTitle}</h2>
