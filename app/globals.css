@@ -4528,33 +4528,43 @@ a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
    ========================================================================== */
 
 /* Demonstrações: logo depois do hero, no fundo mais profundo. */
-.section-showcase { --bg: var(--bg-deep); background: var(--bg-deep); padding-top: clamp(72px, 8vw, 112px); }
+.section-showcase { --bg: var(--bg-deep); background: linear-gradient(180deg, #14110e 0, var(--bg-deep) 140px); padding-top: clamp(72px, 8vw, 112px); }
 .section-showcase .section-heading > p { color: var(--text-soft); font-size: 1rem; max-width: 52ch; }
 
-/* Valores: tabela impressa em papel. */
+/* Valores: mesmo tom escuro, um degrau mais claro (transição suave, sem corte de cor). */
 .section-pricing {
-  --bg: #f3ede0; --bg-deep: #e9e1d0; --surface: #ece4d2; --surface-2: #e4dbc7;
-  --text: #16120d; --text-soft: #3a3228; --muted: #5a5143; --muted-2: #6b6150;
-  --line: #c4b79d; --line-soft: #d6cab3; --accent: #2a4fc0;
-  background: var(--bg);
-  color: var(--text);
+  --bg: #1a1612; --surface: #211c17;
+  background: linear-gradient(180deg, var(--bg-deep) 0, var(--bg) 160px, var(--bg) calc(100% - 160px), var(--bg-deep) 100%);
 }
 .section-pricing .pricing-card { border-top-color: var(--text) !important; }
-.section-pricing .pricing-card-price strong { color: var(--text); }
-.section-pricing .button-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-/* CTA final: faixa azul, texto tinta. */
-.final-cta {
-  --bg: #6f9bff; --bg-deep: #6f9bff; --text: #14110e; --text-soft: #14110e;
+/* CTA final: o azul vira um painel contido, não uma faixa de tela cheia. */
+.final-cta { background: var(--bg-deep); }
+.final-cta::before, .final-cta::after { display: none !important; }
+.final-cta > .shell {
+  --bg: #6f9bff; --text: #14110e; --text-soft: #14110e;
   --muted: #1c2547; --muted-2: #27305a; --line: rgba(20, 17, 14, .45); --accent: #14110e;
   background: var(--bg);
   color: var(--text);
+  border-radius: 4px;
+  padding: clamp(32px, 6vw, 88px) clamp(24px, 6vw, 88px);
 }
 .final-cta h2 { color: var(--text); }
 .final-cta .button-primary { color: #6f9bff; }
 .final-cta .button-primary:hover { background: #fff; border-color: #fff; color: #14110e; }
 .final-cta .editorial-link { color: var(--text); }
 .final-cta .form-note { color: var(--muted); }
+.final-cta { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+
+/* Também faço: dashboards e sistemas. */
+.also-built { margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 20px 48px; }
+.also-built > p { font: 400 .78rem/1.4 var(--font-mono-label, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.also-built article h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -.02em; margin: 0 0 8px; }
+.also-built article p { color: var(--text-soft); max-width: 44ch; margin: 0; }
+.also-built .editorial-link { display: inline-block; margin-top: 4px; }
+@media (min-width: 760px) { .also-built { grid-template-columns: 1fr 1fr; } .also-built > p, .also-built > .also-note { grid-column: 1 / -1; } }
+.hero-also { margin-top: 18px; font-size: .95rem; color: var(--muted); }
+.hero-also a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
 
 /* Sobre: a frase é o conteúdo, então ela ganha escala. */
 .about-lead p { font-size: clamp(1.9rem, 3.6vw, 3.1rem); max-width: 22ch; line-height: 1.12; letter-spacing: -.026em; font-weight: 520; }

@@ -71,6 +71,8 @@ export default function Home() {
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento.
                 </p>
 
+                <p className="hero-also">Também desenvolvo <a href="#servicos">dashboards e sistemas</a> sob medida.</p>
+
                 <div className={hero.actions}>
                   <a className="button button-primary button-action" href={directContact} target="_blank" rel="noreferrer">
                     Conversar pelo WhatsApp
@@ -128,6 +130,19 @@ export default function Home() {
                   <h3>Publicação</h3>
                   <p>Configuro domínio e hospedagem e publico o site.</p>
                 </article>
+              </div>
+
+              <div className="also-built">
+                <p>Também desenvolvo</p>
+                <article>
+                  <h3>Dashboards</h3>
+                  <p>Painéis para acompanhar os números do seu negócio em um só lugar.</p>
+                </article>
+                <article>
+                  <h3>Sistemas</h3>
+                  <p>Sistemas sob medida para organizar processos da sua empresa.</p>
+                </article>
+                <p className="also-note">Valores e prazos de dashboards e sistemas são combinados caso a caso. <a className="editorial-link" href={directContact} target="_blank" rel="noreferrer">Conversar pelo WhatsApp</a></p>
               </div>
             </div>
           </div>
