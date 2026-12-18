@@ -56,7 +56,8 @@ export function DeadlineCounter({ className, numberClassName }: { className: str
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
-  return <strong className={className} aria-label="em até 48 horas">
+  return <strong className={className}>
+    <span className="sr-only">em até 48 horas</span>
     <span aria-hidden="true">em até</span>
     <span ref={ref} className={numberClassName} aria-hidden="true">48h</span>
   </strong>;

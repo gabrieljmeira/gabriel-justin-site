@@ -117,6 +117,7 @@ export function ProjectBriefing() {
   }
   function next(event: FormEvent) {
     event.preventDefault();
+    if (step === 3) return;
     if (validate()) moveTo(Math.min(3, step + 1));
   }
   function toggleDraft(enabled: boolean) {
@@ -151,9 +152,9 @@ export function ProjectBriefing() {
 
   return (
     <div ref={containerRef} className="briefing-card">
-      <div className="briefing-progress" aria-label={`Etapa ${step} de 3`}>
-        <div className="briefing-progress-meta"><span>Seu projeto</span><span>0{step} / 03</span></div>
-        <div className="progress-track" aria-hidden="true"><span style={{ transform: `scaleX(${step / 3})` }} /></div>
+      <div className="briefing-progress">
+        <div className="briefing-progress-meta"><span>Seu projeto</span><span aria-hidden="true">0{step} / 03</span></div>
+        <div className="progress-track" role="progressbar" aria-label="Progresso do briefing" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step} aria-valuetext={`Etapa ${step} de 3`}><span style={{ transform: `scaleX(${step / 3})` }} /></div>
       </div>
       {data.format && <p className="form-note">Formato de interesse: {formatLabels[data.format]}.</p>}
       <form className="briefing-form" onSubmit={next} noValidate>
@@ -192,7 +193,7 @@ export function ProjectBriefing() {
             {errors.hasLogo && <p id="hasLogo-error" className="form-error" role="alert">{errors.hasLogo}</p>}
           </fieldset>
           <div className="briefing-references">
-            <button className="references-toggle" type="button" aria-label="Sites de referência (opcional)" aria-expanded={referencesOpen} aria-controls="reference-fields" onClick={() => setReferencesOpen((open) => !open)}>Sites de referência <span className="optional">opcional</span></button>
+            <button className="references-toggle" type="button" aria-expanded={referencesOpen} aria-controls="reference-fields" onClick={() => setReferencesOpen((open) => !open)}>Sites de referência <span className="optional">opcional</span></button>
             <div id="reference-fields" hidden={!referencesOpen}>
               <Field name="references" label="Links de referência" value={data.references} placeholder="Cole os links aqui, um por linha." rows={5} error={errors.references} onChange={(v) => update("references", v)} />
             </div>

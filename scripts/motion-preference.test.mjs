@@ -13,7 +13,7 @@ test("animações começam ativas e somente a pausa escolhida pelo visitante as 
   const states = [];
   const unsubscribe = watchMotion(({ enabled }) => states.push(enabled));
 
-  assert.deepEqual(states, [true], "animações devem começar ativas mesmo com movimento reduzido no sistema");
+  assert.deepEqual(states, [false], "sem escolha salva, o movimento reduzido do sistema desativa as animações");
 
   setMotionPreference("reduced");
   assert.equal(states.at(-1), false);
@@ -35,10 +35,15 @@ test("animações começam ativas e somente a pausa escolhida pelo visitante as 
   assert.equal(states.at(-1), true, "reativação deve continuar salva");
   saved.set("gj-motion-v1", "system");
   reloadPreference();
-  assert.equal(states.at(-1), true, "a preferência antiga do sistema deve adotar o novo padrão ativo");
+  assert.equal(states.at(-1), true, "valor desconhecido salvo segue o sistema (sem movimento reduzido)");
   saved.clear();
   reloadPreference();
-  assert.equal(states.at(-1), true, "sem escolha salva, o padrão deve continuar ativo");
+  assert.equal(states.at(-1), true, "sem escolha salva e sem movimento reduzido, animações ativas");
+  media.matches = true;
+  reloadPreference();
+  assert.equal(states.at(-1), false, "sem escolha salva, o movimento reduzido do sistema desativa as animações");
+  setMotionPreference("full");
+  assert.equal(states.at(-1), true, "escolha explícita de ativar vale mesmo com movimento reduzido no sistema");
 
   const count = states.length;
   unsubscribe();

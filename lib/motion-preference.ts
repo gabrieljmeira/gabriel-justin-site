@@ -4,12 +4,16 @@ const STORAGE_KEY = "gj-motion-v1";
 type Preference = "full" | "reduced";
 let selection: Preference | undefined;
 
+const prefersReduced = () =>
+  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const systemDefault = (): Preference => (prefersReduced() ? "reduced" : "full");
+
 export function getMotionState() {
   if (selection === undefined) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      selection = saved === "reduced" ? "reduced" : "full";
-    } catch { selection = "full"; }
+      selection = saved === "reduced" || saved === "full" ? saved : systemDefault();
+    } catch { selection = systemDefault(); }
   }
   return { enabled: selection === "full" };
 }

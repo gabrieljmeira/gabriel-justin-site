@@ -23,6 +23,7 @@
 }
 
 .motionToggle {
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
   background: transparent;
@@ -155,11 +156,11 @@
 
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 64px;
   }
-  .title { font-size: clamp(4rem, 6.4vw, 6rem); }
+  .title { font-size: clamp(3.2rem, 4.9vw, 5rem); }
   .copy { gap: 28px; margin-top: 24px; }
   .deadline { margin-top: 24px; }
   .proof {
@@ -175,7 +176,7 @@
 
 @media (min-width: 1180px) {
   .hero.hero { padding-top: 48px; padding-bottom: 80px; }
-  .grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 64px; }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 84px; }
   .proof { padding-left: 40px; }
   .value { font-size: 8rem; }
 }

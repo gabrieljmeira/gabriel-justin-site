@@ -8,8 +8,9 @@ import { MotionToggle } from "@/components/MotionToggle";
 import { ProcessStepper } from "@/components/ProcessStepper";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
-import { DesktopOrbs } from "@/components/DesktopOrbs";
-import { DeadlineCounter } from "@/components/DeadlineCounter";
+import { MobileCta } from "@/components/MobileCta";
+import { HeroStage } from "@/components/HeroStage";
+import { Showcase } from "@/components/Showcase";
 import desktop from "@/components/DesktopVisuals.module.css";
 
 const directContact = whatsappUrl(
@@ -32,12 +33,12 @@ const structuredData = {
     { "@type": "Person", "@id": `${SITE.url}/#gabriel`, name: SITE.name, url: SITE.url, telephone: "+5551984402298" },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "pt-BR", publisher: { "@id": `${SITE.url}/#gabriel` } },
     ...[
-      { name: "Landing page profissional", id: "landing-page", minPrice: 600, maxPrice: 900 },
-      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000, maxPrice: 1600 },
+      { name: "Landing page profissional", id: "landing-page", minPrice: 600 },
+      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000 },
     ].map((service) => ({
       "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
-      offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice, maxPrice: service.maxPrice } },
+      offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceCurrency: "BRL", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice } },
     })),
   ],
 };
@@ -49,19 +50,18 @@ export default function Home() {
       <SiteMotion />
       <HeroEntrance />
       <SmoothScroll />
-      <main id="conteudo" className={desktop.page}>
-        <DesktopOrbs />
+      <main id="conteudo" tabIndex={-1} className={desktop.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
           <div className={hero.shell}>
           <div className={hero.topline} data-hero-part="0">
-            <span>Criação de sites com atendimento online</span>
+            <span>Gabriel Justin · criação de sites com atendimento online</span>
             <MotionToggle />
           </div>
 
           <div className={hero.grid}>
             <div className={hero.primary}>
-              <h1 id="hero-title" className={hero.title} aria-label="Seu site pronto em até 7 dias úteis.">
+              <h1 id="hero-title" className={hero.title}>
                 <span className={hero.line} data-hero-part="0">Seu site pronto</span>{" "}
                 <span className={hero.line} data-hero-part="1">em até <span className={hero.delivery}>7 dias úteis</span></span>
               </h1>
@@ -70,6 +70,8 @@ export default function Home() {
                 <p>
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento.
                 </p>
+
+                <p className="hero-also">Também desenvolvo <a href="#servicos">dashboards e sistemas</a> sob medida.</p>
 
                 <div className={hero.actions}>
                   <a className="button button-primary button-action" href={directContact} target="_blank" rel="noreferrer">
@@ -82,18 +84,21 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className={hero.proof} aria-label="Prazo do primeiro conceito visual" data-hero-part="2">
-              <p className={hero.kicker}>Primeiro conceito visual</p>
-              <div className={hero.proofMain}>
-                <DeadlineCounter className={hero.value} numberClassName={hero.counter} />
-                <p className={hero.side}>
-                  Domínio + hospedagem
-                  <br />
-                  incluídos no 1º ano
-                </p>
-              </div>
-            </aside>
+            <HeroStage />
           </div>
+          </div>
+        </section>
+
+        <section className="section-base section-showcase reveal-section" id="demonstracoes" aria-labelledby="examples-title">
+          <div className="shell editorial-grid">
+            <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
+            <div className="section-content">
+              <header className="section-heading">
+                <h2 id="examples-title">Três conceitos que eu mesmo desenhei.</h2>
+                <p>Empresas fictícias, criadas para mostrar como organizo conteúdo e visual. Não são clientes nem projetos entregues.</p>
+              </header>
+              <Showcase />
+            </div>
           </div>
         </section>
 
@@ -105,20 +110,20 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading services-heading">
-                <h2 id="services-title">Do planejamento à publicação.</h2>
+                <h2 id="services-title">Quatro etapas, uma pessoa só.</h2>
               </header>
 
               <div className="service-capabilities">
                 <article>
                   <h3>Direção visual</h3>
-                  <p>Organizo o conteúdo e a apresentação do site.</p>
+                  <p>Parto do seu conteúdo e do seu objetivo para definir como o site vai parecer.</p>
                 </article>
                 <article>
                   <h3>Desenvolvimento responsivo</h3>
-                  <p>Adapto as páginas para celular e computador.</p>
+                  <p>As páginas funcionam bem no celular e no computador.</p>
                 </article>
                 <article>
-                  <h3>Contato e conversão</h3>
+                  <h3>Botões de contato</h3>
                   <p>Integro os botões de contato ao WhatsApp.</p>
                 </article>
                 <article>
@@ -126,18 +131,18 @@ export default function Home() {
                   <p>Configuro domínio e hospedagem e publico o site.</p>
                 </article>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <section className="section-base reveal-section" id="demonstracoes" aria-labelledby="examples-title">
-          <div className="shell editorial-grid">
-            <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
-            <div className="section-content">
-              <header className="section-heading"><h2 id="examples-title">Veja como o conteúdo pode ser organizado.</h2></header>
-              <div className="format-list">
-                <article className="format-row"><div><h3>Landing page</h3><p>Oferta, funcionamento e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/landing-page/">Ver estrutura <span aria-hidden="true">↗</span></Link></article>
-                <article className="format-row"><div><h3>Site institucional</h3><p>Empresa, serviços e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/institucional/">Ver estrutura <span aria-hidden="true">↗</span></Link></article>
+              <div className="also-built">
+                <p>Também desenvolvo</p>
+                <article>
+                  <h3>Dashboards</h3>
+                  <p>Painéis para acompanhar os números do seu negócio em um só lugar.</p>
+                </article>
+                <article>
+                  <h3>Sistemas</h3>
+                  <p>Sistemas sob medida para organizar processos da sua empresa.</p>
+                </article>
+                <p className="also-note">Valores e prazos de dashboards e sistemas são combinados caso a caso. <a className="editorial-link" href={directContact} target="_blank" rel="noreferrer">Conversar pelo WhatsApp</a></p>
               </div>
             </div>
           </div>
@@ -151,7 +156,7 @@ export default function Home() {
 
             <div className="section-content">
               <header className="section-heading pricing-heading">
-                <h2 id="pricing-title">Investimento claro antes de começar.</h2>
+                <h2 id="pricing-title">Quanto custa, antes de começar.</h2>
               </header>
 
               <div className="pricing-cards">
@@ -180,7 +185,7 @@ export default function Home() {
                   </div>
 
                   <Link className="pricing-card-cta" href="/projeto/?formato=landing-page">
-                    Solicitar orçamento <span aria-hidden="true">↗</span>
+                    Solicitar orçamento <span aria-hidden="true">→</span>
                   </Link>
                 </article>
 
@@ -209,7 +214,7 @@ export default function Home() {
                   </div>
 
                   <Link className="pricing-card-cta" href="/projeto/?formato=institucional">
-                    Solicitar orçamento <span aria-hidden="true">↗</span>
+                    Solicitar orçamento <span aria-hidden="true">→</span>
                   </Link>
                 </article>
               </div>
@@ -322,11 +327,13 @@ export default function Home() {
                 Ir direto para o WhatsApp
               </a>
             </div>
+            <p className="form-note">Prefere e-mail? <a className="editorial-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
           </div>
           </div>
         </section>
       </main>
       <Footer />
+      <MobileCta href={directContact} />
     </>
   );
 }

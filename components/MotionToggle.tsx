@@ -20,7 +20,7 @@ export function MotionToggle() {
     };
   }, []);
   if (enabled === null) return null;
-  return <button className={hero.motionToggle} type="button" aria-label="Animações do site" aria-pressed={enabled}
+  return <button className={hero.motionToggle} type="button"
     onClick={() => setMotionPreference(enabled ? "reduced" : "full")}>
     {enabled ? "Pausar animações" : "Ativar animações"}
   </button>;
