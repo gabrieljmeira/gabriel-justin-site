@@ -9,6 +9,7 @@ import { ProcessStepper } from "@/components/ProcessStepper";
 import { SITE, whatsappUrl } from "@/lib/site";
 import hero from "./Hero.module.css";
 import { DesktopOrbs } from "@/components/DesktopOrbs";
+import { MobileCta } from "@/components/MobileCta";
 import { DeadlineCounter } from "@/components/DeadlineCounter";
 import desktop from "@/components/DesktopVisuals.module.css";
 
@@ -32,12 +33,12 @@ const structuredData = {
     { "@type": "Person", "@id": `${SITE.url}/#gabriel`, name: SITE.name, url: SITE.url, telephone: "+5551984402298" },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "pt-BR", publisher: { "@id": `${SITE.url}/#gabriel` } },
     ...[
-      { name: "Landing page profissional", id: "landing-page", minPrice: 600, maxPrice: 900 },
-      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000, maxPrice: 1600 },
+      { name: "Landing page profissional", id: "landing-page", minPrice: 600 },
+      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1000 },
     ].map((service) => ({
       "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
-      offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice, maxPrice: service.maxPrice } },
+      offers: { "@type": "Offer", url: `${SITE.url}/#valores`, priceCurrency: "BRL", priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: service.minPrice } },
     })),
   ],
 };
@@ -49,19 +50,19 @@ export default function Home() {
       <SiteMotion />
       <HeroEntrance />
       <SmoothScroll />
-      <main id="conteudo" className={desktop.page}>
+      <main id="conteudo" tabIndex={-1} className={desktop.page}>
         <DesktopOrbs />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
           <div className={hero.shell}>
           <div className={hero.topline} data-hero-part="0">
-            <span>Criação de sites com atendimento online</span>
+            <span>Gabriel Justin · criação de sites com atendimento online</span>
             <MotionToggle />
           </div>
 
           <div className={hero.grid}>
             <div className={hero.primary}>
-              <h1 id="hero-title" className={hero.title} aria-label="Seu site pronto em até 7 dias úteis.">
+              <h1 id="hero-title" className={hero.title}>
                 <span className={hero.line} data-hero-part="0">Seu site pronto</span>{" "}
                 <span className={hero.line} data-hero-part="1">em até <span className={hero.delivery}>7 dias úteis</span></span>
               </h1>
@@ -136,8 +137,8 @@ export default function Home() {
             <div className="section-content">
               <header className="section-heading"><h2 id="examples-title">Veja como o conteúdo pode ser organizado.</h2></header>
               <div className="format-list">
-                <article className="format-row"><div><h3>Landing page</h3><p>Oferta, funcionamento e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/landing-page/">Ver estrutura <span aria-hidden="true">↗</span></Link></article>
-                <article className="format-row"><div><h3>Site institucional</h3><p>Empresa, serviços e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/institucional/">Ver estrutura <span aria-hidden="true">↗</span></Link></article>
+                <article className="format-row"><div><h3>Landing page</h3><p>Oferta, funcionamento e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/landing-page/">Ver estrutura <span aria-hidden="true">→</span></Link></article>
+                <article className="format-row"><div><h3>Site institucional</h3><p>Empresa, serviços e contato.</p></div><span>Demonstrativo</span><Link className="format-link" href="/demonstracoes/institucional/">Ver estrutura <span aria-hidden="true">→</span></Link></article>
               </div>
             </div>
           </div>
@@ -180,7 +181,7 @@ export default function Home() {
                   </div>
 
                   <Link className="pricing-card-cta" href="/projeto/?formato=landing-page">
-                    Solicitar orçamento <span aria-hidden="true">↗</span>
+                    Solicitar orçamento <span aria-hidden="true">→</span>
                   </Link>
                 </article>
 
@@ -209,7 +210,7 @@ export default function Home() {
                   </div>
 
                   <Link className="pricing-card-cta" href="/projeto/?formato=institucional">
-                    Solicitar orçamento <span aria-hidden="true">↗</span>
+                    Solicitar orçamento <span aria-hidden="true">→</span>
                   </Link>
                 </article>
               </div>
@@ -327,6 +328,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <MobileCta href={directContact} />
     </>
   );
 }
