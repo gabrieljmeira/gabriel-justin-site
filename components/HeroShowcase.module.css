@@ -9,9 +9,10 @@
   font-family: var(--font-sans);
   border: 1px solid var(--line);
 }
-.chrome { display: flex; align-items: center; gap: 1.1cqw; height: 4.4cqw; padding: 0 2cqw; background: var(--c-soft); }
+.chrome { display: flex; align-items: center; gap: 1.1cqw; height: max(20px, 4.4cqw); padding: 0 2cqw; background: var(--c-soft); }
 .chrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .3; }
-.chrome em { margin-left: auto; font: 500 1.3cqw/1 var(--font-sans); font-style: normal; opacity: .6; }
+/* The notice that this is a made-up business must stay readable while the mockup shrinks. */
+.chrome em { margin-left: auto; font: 500 max(11px, 1.3cqw)/1 var(--font-sans); font-style: normal; opacity: .8; }
 .chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 1.3cqw/1 ui-monospace, Menlo, monospace; opacity: .75; }
 
 /* The visible window is 60cqw tall; the page is 150cqw, so it scrolls 90cqw. */

@@ -35,6 +35,12 @@ export function validateStep(data: BriefingData, step: number): BriefingErrors {
 export function validateAll(data: BriefingData): BriefingErrors {
   return { ...validateStep(data, 1), ...validateStep(data, 2), ...validateStep(data, 3) };
 }
+/** The furthest step, up to `wanted`, that does not skip over an unanswered one. */
+export function reachableStep(data: BriefingData, wanted: number): number {
+  let step = 1;
+  while (step < Math.min(3, wanted) && !Object.keys(validateStep(data, step)).length) step++;
+  return step;
+}
 export function buildMessage(data: BriefingData) {
   return [
     "Olá, Gabriel! Preenchi o briefing do seu site e gostaria de conversar sobre meu projeto.",

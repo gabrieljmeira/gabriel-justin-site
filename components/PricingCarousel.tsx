@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { whatsappUrl } from "@/lib/site";
 import s from "./PricingCarousel.module.css";
 
 type Offer = {
@@ -16,9 +17,12 @@ type Offer = {
   cta: { label: string; href: string; external?: boolean };
 };
 
+// Dashboards and systems go straight to WhatsApp, each message naming its own service.
+const serviceContact = (service: string) => whatsappUrl(`Olá, Gabriel! Vi seu site e gostaria de conversar sobre a criação de ${service} para o meu negócio.`);
+
 // Same card for every service, different data. Prices, deadlines and payment terms are the
 // ones the owner approved; the rest only describes what each service is for.
-function offers(directContact: string): Offer[] {
+function offers(): Offer[] {
   const siteDeadline = "Conceito em até 48h. Entrega em até 7 dias úteis.";
   return [
     {
@@ -50,7 +54,7 @@ function offers(directContact: string): Offer[] {
       includes: ["Indicadores e gráficos escolhidos junto com você", "Telas organizadas para consultar no dia a dia", "Os dados do seu negócio reunidos em um só lugar"],
       deadline: "Combinado caso a caso.",
       payment: "Pix. Valor final combinado antes do início.",
-      cta: { label: "Conversar sobre dashboard", href: directContact, external: true },
+      cta: { label: "Conversar sobre dashboard", href: serviceContact("um dashboard"), external: true },
     },
     {
       name: "Sistema",
@@ -61,23 +65,43 @@ function offers(directContact: string): Offer[] {
       includes: ["Telas e funções desenhadas a partir do seu processo", "Cadastros e acompanhamento do que você precisa controlar", "Escopo definido depois de conversarmos"],
       deadline: "Combinado caso a caso.",
       payment: "Pix. Valor final combinado antes do início.",
-      cta: { label: "Conversar sobre sistema", href: directContact, external: true },
+      cta: { label: "Conversar sobre sistema", href: serviceContact("um sistema"), external: true },
     },
   ];
 }
 
+// The section the URL points to, when it comes after `node` and the visitor is still on it
+// (at its scroll margin, or as close as the end of the page allows).
+function sectionBeingRead(node: Node): HTMLElement | null {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (!target || !(node.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) return null;
+  const below = target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  return Math.abs(below) < 2 || (atEnd && below > 0) ? target : null;
+}
+
 // One card at a time. The next card peeks out, blurred, behind the current one. Without
 // JavaScript every card is shown in a plain list, so nothing is hidden from search or readers.
-export function PricingCarousel({ directContact }: { directContact: string }) {
-  const list = offers(directContact);
+export function PricingCarousel() {
+  const list = offers();
   const count = list.length;
   const [index, setIndex] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
   const startX = useRef<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const refocus = useRef("");
+  const keepInView = useRef<HTMLElement | null>(null);
 
-  useEffect(() => setEnhanced(true), []);
+  // Turning the carousel on shortens the page by more than a screen. A visitor who opened a link
+  // to a section below would be left further down, so that section is put back where it was.
+  useEffect(() => {
+    keepInView.current = root.current && sectionBeingRead(root.current);
+    setEnhanced(true);
+  }, []);
+  useLayoutEffect(() => {
+    keepInView.current?.scrollIntoView({ behavior: "instant" });
+    keepInView.current = null;
+  }, [enhanced]);
   // With the arrow keys, focus follows the selection: the card that leaves becomes inert and
   // would drop it, and a tab would keep it on the service that is no longer shown.
   useEffect(() => {

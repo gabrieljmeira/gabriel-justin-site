@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialData, LIMITS, DRAFT_TTL, MAX_WHATSAPP_URL, buildMessage, normalize, parseDraft, parseFormat, validateAll, validateStep } from "../lib/briefing.ts";
+import { initialData, LIMITS, DRAFT_TTL, MAX_WHATSAPP_URL, buildMessage, normalize, parseDraft, parseFormat, validateAll, validateStep, reachableStep } from "../lib/briefing.ts";
 import { SITE, whatsappUrl } from "../lib/site.ts";
 
 const valid = { ...initialData, businessName: "Negócio fictício", businessDescription: "Serviços de teste para auditoria.", goal: "Receber pedidos de orçamento.", hasLogo: "nao", references: "https://example.com/?a=1&b=2#teste", format: "landing-page" };
@@ -72,4 +72,12 @@ test("mensagem Unicode extensa pode exceder teto e precisa da alternativa de có
   const data = { ...valid, businessName: "ࠀ".repeat(80), businessDescription: "ࠀ".repeat(400), goal: "ࠀ".repeat(400), references: "ࠀ".repeat(300) };
   assert.deepEqual(validateAll(data), {});
   assert.ok(whatsappUrl(buildMessage(data)).length > MAX_WHATSAPP_URL);
+});
+test("o histórico do navegador nunca pula uma etapa sem resposta", () => {
+  assert.equal(reachableStep(valid, 3), 3);
+  assert.equal(reachableStep(valid, 1), 1);
+  assert.equal(reachableStep({ ...valid, goal: "" }, 3), 2);
+  assert.equal(reachableStep(initialData, 3), 1);
+  assert.equal(reachableStep(valid, 9), 3);
+  assert.equal(reachableStep(valid, 0), 1);
 });

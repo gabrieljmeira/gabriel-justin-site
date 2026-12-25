@@ -5,17 +5,17 @@ import { getMotionState } from "@/lib/motion-preference";
 import { SITE, whatsappUrl } from "@/lib/site";
 import {
   LIMITS, MAX_WHATSAPP_URL, DRAFT_KEY, DRAFT_TTL, initialData,
-  buildMessage, parseDraft, parseFormat, validateAll, validateStep, formatLabels,
+  buildMessage, parseDraft, parseFormat, reachableStep, validateAll, validateStep, formatLabels,
   type BriefingData, type BriefingErrors,
 } from "@/lib/briefing";
 
 type FieldProps = {
   name: keyof typeof LIMITS; label: string; value: string; placeholder: string;
-  rows?: number; error?: string; onChange: (value: string) => void;
+  rows?: number; error?: string; disabled?: boolean; onChange: (value: string) => void;
 };
-function Field({ name, label, value, placeholder, rows, error, onChange }: FieldProps) {
+function Field({ name, label, value, placeholder, rows, error, disabled, onChange }: FieldProps) {
   const common = {
-    id: name, value, placeholder, maxLength: LIMITS[name],
+    id: name, value, placeholder, disabled, maxLength: LIMITS[name],
     "aria-invalid": Boolean(error),
     "aria-describedby": `${name}-hint${error ? ` ${name}-error` : ""}`,
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value),
@@ -46,8 +46,12 @@ export function ProjectBriefing() {
   const restoredDraftRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const routerStateRef = useRef<object | null>(null);
+  const goingBackRef = useRef(false);
 
   useEffect(() => {
+    // Next.js keeps its own data in history.state and reloads the page on an entry without it.
+    routerStateRef.current = window.history.state;
     const requestedFormat = parseFormat(new URLSearchParams(window.location.search).get("formato"));
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
@@ -96,6 +100,25 @@ export function ProjectBriefing() {
 
   useEffect(() => { if (ready) headingRef.current?.focus({ preventScroll: true }); }, [step, ready]);
 
+  // Each step starts at the top, so the browser must not restore the previous step's scroll.
+  useEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  // Every step is a history entry, so the browser's (and the phone's) back button returns to the
+  // previous step instead of leaving the page and losing the answers.
+  useEffect(() => {
+    function onPopState(event: PopStateEvent) {
+      goingBackRef.current = false;
+      const wanted: unknown = event.state?.briefingStep;
+      if (typeof wanted === "number") moveTo(reachableStep(data, wanted));
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  });
+
   function update<K extends keyof BriefingData>(key: K, value: BriefingData[K]) {
     setData((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
@@ -120,11 +143,25 @@ export function ProjectBriefing() {
   }
   function next(event: FormEvent) {
     event.preventDefault();
-    if (step === 3) return;
-    if (validate()) moveTo(Math.min(3, step + 1));
+    if (step === 3 || !validate()) return;
+    // An entry made by a "#" link has no state of its own; fall back to the router's.
+    const state = window.history.state ?? routerStateRef.current;
+    window.history.replaceState({ ...state, briefingStep: step, briefingBack: window.history.state?.briefingBack === true }, "");
+    window.history.pushState({ ...state, briefingStep: step + 1, briefingBack: true }, "");
+    moveTo(step + 1);
+  }
+  function back() {
+    if (goingBackRef.current) return; // back() is asynchronous: a double tap would leave the page.
+    // Only walk the history when the entry behind is the previous step (a restored draft has none).
+    if (window.history.state?.briefingStep === step && window.history.state.briefingBack) {
+      goingBackRef.current = true;
+      window.history.back();
+    } else moveTo(step - 1);
   }
   function toggleDraft(enabled: boolean) {
     setSaveDraft(enabled);
+    // Drop the previous deadline: a past one would expire the draft again as soon as it is turned on.
+    setExpiresAt(0);
     if (!enabled) {
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* In-memory answers remain usable. */ }
       setDraftStatus("Rascunho salvo removido. As respostas permanecem apenas nesta página.");
@@ -167,9 +204,9 @@ export function ProjectBriefing() {
           <div key={step} className="question-heading step-enter"><span>01</span><div>
             <h1 ref={headingRef} tabIndex={-1}>Qual é o seu negócio?</h1>
           </div></div>
-          <Field name="businessName" label="Nome do negócio" value={data.businessName} placeholder="Ex.: Bella Eventos" error={errors.businessName} onChange={(v) => update("businessName", v)} />
-          <Field name="businessDescription" label="O que vocês fazem?" value={data.businessDescription} placeholder="Ex.: Alugamos um espaço para aniversários, casamentos e eventos corporativos." rows={5} error={errors.businessDescription} onChange={(v) => update("businessDescription", v)} />
-          <div className="form-actions single"><button className="button button-primary" type="submit">Continuar</button></div>
+          <Field name="businessName" label="Nome do negócio" value={data.businessName} placeholder="Ex.: Bella Eventos" error={errors.businessName} disabled={!ready} onChange={(v) => update("businessName", v)} />
+          <Field name="businessDescription" label="O que vocês fazem?" value={data.businessDescription} placeholder="Ex.: Alugamos um espaço para aniversários, casamentos e eventos corporativos." rows={5} error={errors.businessDescription} disabled={!ready} onChange={(v) => update("businessDescription", v)} />
+          <div className="form-actions single"><button className="button button-primary" type="submit" disabled={!ready}>Continuar</button></div>
         </>}
         {step === 2 && <>
           <div key={step} className="question-heading step-enter"><span>02</span><div>
@@ -177,7 +214,7 @@ export function ProjectBriefing() {
           </div></div>
           <Field name="goal" label="Objetivo principal" value={data.goal} placeholder="Ex.: Quero receber pedidos de orçamento pelo WhatsApp e apresentar os serviços da empresa." rows={7} error={errors.goal} onChange={(v) => update("goal", v)} />
           <div className="form-actions">
-            <button className="button button-secondary" type="button" onClick={() => moveTo(1)}>Voltar</button>
+            <button className="button button-secondary" type="button" onClick={back}>Voltar</button>
             <button className="button button-primary" type="submit">Continuar</button>
           </div>
         </>}
@@ -211,7 +248,7 @@ export function ProjectBriefing() {
           </details>
           {tooLong && <p className="form-error" role="alert">O texto ficou longo para o link do WhatsApp. Reduza as respostas ou copie a mensagem e cole na conversa.</p>}
           <div className="form-actions">
-            <button className="button button-secondary" type="button" onClick={() => moveTo(2)}>Voltar</button>
+            <button className="button button-secondary" type="button" onClick={back}>Voltar</button>
             {complete && !tooLong ? <a className="button button-primary" href={contact} target="_blank" rel="noreferrer" onClick={(event) => { if (!validate(true)) event.preventDefault(); }}>Abrir mensagem no WhatsApp</a>
               : <button className="button button-primary" type="button" disabled={complete && tooLong} onClick={() => validate(true)}>Abrir mensagem no WhatsApp</button>}
           </div>

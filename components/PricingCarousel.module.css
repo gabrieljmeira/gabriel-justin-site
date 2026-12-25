@@ -52,7 +52,8 @@
   grid-area: 1 / 1;
   width: min(100%, 940px);
   justify-self: center;
-  touch-action: pan-y;
+  /* Arrastar para o lado troca o card; rolagem vertical e zoom por pinça continuam. */
+  touch-action: pan-y pinch-zoom;
 }
 .card[data-position="active"] { position: relative; z-index: 2; opacity: 1; filter: none; transform: none; visibility: visible; }
 .card[data-position="next"] { z-index: 1; opacity: .6; filter: blur(5px); transform: translateX(14%) scale(.94); visibility: visible; pointer-events: none; }

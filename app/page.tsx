@@ -124,7 +124,7 @@ export default function Home() {
                 <h2 id="pricing-title">Quanto custa.</h2>
               </header>
 
-              <PricingCarousel directContact={directContact} />
+              <PricingCarousel />
 
               <dl className="terms">
                 <div>
