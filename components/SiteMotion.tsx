@@ -50,10 +50,12 @@ export function SiteMotion() {
     }
     const unsubscribe = watchMotion(setup);
     window.addEventListener("resize", observe, { passive: true });
+    window.addEventListener("beforeprint", clear); // Sections not seen yet are transparent until revealed.
     return () => {
       clear();
       unsubscribe();
       window.removeEventListener("resize", observe);
+      window.removeEventListener("beforeprint", clear);
     };
   }, []);
   return null;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { getMotionState } from "@/lib/motion-preference";
 import { SITE, whatsappUrl } from "@/lib/site";
 import {
   LIMITS, MAX_WHATSAPP_URL, DRAFT_KEY, DRAFT_TTL, initialData,
@@ -40,6 +41,7 @@ export function ProjectBriefing() {
   const [copyStatus, setCopyStatus] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [expiresAt, setExpiresAt] = useState(0);
+  const [confirmClear, setConfirmClear] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const restoredDraftRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,8 +53,9 @@ export function ProjectBriefing() {
       const raw = sessionStorage.getItem(DRAFT_KEY);
       const draft = parseDraft(raw);
       if (draft) {
-        restoredDraftRef.current = true;
         const restored = { ...draft.data, format: requestedFormat || draft.data.format };
+        // Skip the first save only when nothing changed: a new format in the URL must reach the draft.
+        restoredDraftRef.current = restored.format === draft.data.format;
         setData(restored); setStep(draft.step); setSaveDraft(true);
         setExpiresAt(draft.expiresAt); setReferencesOpen(Boolean(restored.references));
         setDraftStatus("Rascunho recuperado nesta aba.");
@@ -96,7 +99,7 @@ export function ProjectBriefing() {
   function update<K extends keyof BriefingData>(key: K, value: BriefingData[K]) {
     setData((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
-    setCopyStatus("");
+    setCopyStatus(""); setConfirmClear(false);
   }
   function focusInvalid() {
     requestAnimationFrame(() => containerRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
@@ -111,9 +114,9 @@ export function ProjectBriefing() {
     return false;
   }
   function moveTo(nextStep: number) {
-    setErrors({}); setStep(nextStep); setCopyStatus("");
+    setErrors({}); setStep(nextStep); setCopyStatus(""); setConfirmClear(false);
     if (nextStep === 3 && data.references) setReferencesOpen(true);
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    window.scrollTo({ top: 0, behavior: getMotionState().enabled ? "smooth" : "instant" });
   }
   function next(event: FormEvent) {
     event.preventDefault();
@@ -128,6 +131,8 @@ export function ProjectBriefing() {
     }
   }
   function clearDraft() {
+    if (!confirmClear) { setConfirmClear(true); return; }
+    setConfirmClear(false);
     try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* No persistence is required for the form. */ }
     setSaveDraft(false); setData(initialData); setStep(1); setErrors({});
     setReferencesOpen(false); setSummaryOpen(false); setCopyStatus("");
@@ -218,8 +223,8 @@ export function ProjectBriefing() {
       <div className="briefing-draft">
         <label className="draft-choice"><input type="checkbox" checked={saveDraft} disabled={!ready} onChange={(event) => toggleDraft(event.target.checked)} /> Guardar rascunho nesta aba</label>
         <p className="form-note">Válido por até 2 horas sem alterações. Sem rascunho, recarregar apaga as respostas.</p>
-        <p className="form-note" role="status">{draftStatus}</p>
-        <button className="editorial-link" type="button" onClick={clearDraft}>Apagar respostas e rascunho</button>
+        <p className="form-note" role="status">{confirmClear ? "Isso apaga todas as respostas e não pode ser desfeito." : draftStatus}</p>
+        <button className="editorial-link" type="button" onClick={clearDraft}>{confirmClear ? "Confirmar e apagar tudo" : "Apagar respostas e rascunho"}</button>
       </div>
     </div>
   );

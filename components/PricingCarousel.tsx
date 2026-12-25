@@ -74,14 +74,25 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
   const [index, setIndex] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
   const startX = useRef<number | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
 
   useEffect(() => setEnhanced(true), []);
+  // The card that leaves becomes inert and drops focus, so the new card's link takes it.
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    stage.current?.querySelector<HTMLElement>('[data-position="active"] a')?.focus();
+  }, [index]);
 
   const go = (step: number) => setIndex((current) => (current + step + count) % count);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
-    if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    refocus.current = (event.target as Element).closest("article") !== null;
+    go(event.key === "ArrowRight" ? 1 : -1);
   }
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch") startX.current = event.clientX;
@@ -102,7 +113,7 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
       aria-label="Serviços e valores"
       onKeyDown={onKeyDown}
     >
-      <div className={s.stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+      <div ref={stage} className={s.stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
         {list.map((offer, i) => {
           const position = !enhanced ? undefined : i === index ? "active" : i === (index + 1) % count ? "next" : "hidden";
           return (

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Fragment_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { MotionAttribute } from "@/components/MotionAttribute";
 import { SITE } from "@/lib/site";
 import { indexable, pageSocial } from "@/lib/seo";
 
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#14110e" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${bricolage.variable} ${instrument.variable} ${mono.variable}`}>
-      <body><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}</body>
+    <html lang="pt-BR" suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable} ${mono.variable}`}>
+      <body><MotionAttribute /><a className="skip-link" href="#conteudo">Pular para o conteúdo</a>{children}</body>
     </html>
   );
 }

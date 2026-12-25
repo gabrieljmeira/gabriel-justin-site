@@ -1,21 +1,20 @@
 export const MOTION_CHANGE = "site:motion-change";
 export const HERO_ENTER = "site:hero-enter";
-const STORAGE_KEY = "gj-motion-v1";
+export const STORAGE_KEY = "gj-motion-v1";
 type Preference = "full" | "reduced";
+// Only an explicit choice is kept here; without one, the system preference is read every time.
 let selection: Preference | undefined;
 
-const prefersReduced = () =>
-  typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const systemDefault = (): Preference => (prefersReduced() ? "reduced" : "full");
+const systemQuery = () => (typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined);
 
 export function getMotionState() {
   if (selection === undefined) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      selection = saved === "reduced" || saved === "full" ? saved : systemDefault();
-    } catch { selection = systemDefault(); }
+      if (saved === "reduced" || saved === "full") selection = saved;
+    } catch { /* Blocked storage: follow the system. */ }
   }
-  return { enabled: selection === "full" };
+  return { enabled: selection ? selection === "full" : !systemQuery()?.matches };
 }
 
 export function setMotionPreference(value: Preference) {
@@ -29,10 +28,14 @@ export function watchMotion(callback: (state: ReturnType<typeof getMotionState>)
   const storage = (event: StorageEvent) => {
     if (event.key === STORAGE_KEY || event.key === null) { selection = undefined; notify(); }
   };
+  const query = systemQuery();
+  const system = () => { if (selection === undefined) notify(); };
+  query?.addEventListener("change", system);
   window.addEventListener(MOTION_CHANGE, notify);
   window.addEventListener("storage", storage);
   notify();
   return () => {
+    query?.removeEventListener("change", system);
     window.removeEventListener(MOTION_CHANGE, notify);
     window.removeEventListener("storage", storage);
   };

@@ -132,6 +132,10 @@ export default function Home() {
                   <dd>Design personalizado e responsivo, mais domínio e hospedagem no primeiro ano.</dd>
                 </div>
                 <div>
+                  <dt>Prazo dos sites</dt>
+                  <dd>Contado após a confirmação do projeto e o recebimento dos materiais necessários.</dd>
+                </div>
+                <div>
                   <dt>Pagamento inicial</dt>
                   <dd>Pix. Valor final e escopo combinados antes do início.</dd>
                 </div>

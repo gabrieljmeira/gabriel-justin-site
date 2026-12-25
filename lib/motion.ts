@@ -2,7 +2,6 @@
 export const MOTION = {
   reveal: 0.7,
   hero: 1.1,
-  heroReduced: 0.3,
   heroStagger: 0.12,
   fontWait: 1,
   counter: 0.95,

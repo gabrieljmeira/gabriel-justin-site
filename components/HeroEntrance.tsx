@@ -23,13 +23,11 @@ export function HeroEntrance() {
       entered = true;
       hero!.dataset.entered = "true";
       const easing = getComputedStyle(document.documentElement).getPropertyValue("--ease-editorial").trim() || "ease-out";
-      hero!.querySelectorAll<HTMLElement>("[data-hero-part]").forEach((element) => {
-        const animation = element.animate([
-          { opacity: 0, transform: enabled ? "translateY(8px)" : "none" },
-          { opacity: 1, transform: "none" },
-        ], {
-          duration: (enabled ? MOTION.hero : MOTION.heroReduced) * 1000,
-          delay: enabled ? Number(element.dataset.heroPart) * MOTION.heroStagger * 1000 : 0,
+      // The hero is already painted by now: move it, never hide it again.
+      if (enabled) hero!.querySelectorAll<HTMLElement>("[data-hero-part]").forEach((element) => {
+        const animation = element.animate([{ transform: "translateY(8px)" }, { transform: "none" }], {
+          duration: MOTION.hero * 1000,
+          delay: Number(element.dataset.heroPart) * MOTION.heroStagger * 1000,
           easing,
           fill: "backwards",
         });
@@ -45,13 +43,14 @@ export function HeroEntrance() {
     const observer = new IntersectionObserver(start);
     observer.observe(hero);
     const unsubscribe = watchMotion((state) => {
-      const current = ++generation;
       enabled = state.enabled;
+      if (entered) {
+        // Changing the preference later stops the entrance but never replays it.
+        if (!enabled) { animations.forEach((animation) => animation.cancel()); animations.clear(); }
+        return;
+      }
+      const current = ++generation;
       ready = false;
-      entered = false;
-      delete hero.dataset.entered;
-      animations.forEach((animation) => animation.cancel());
-      animations.clear();
       clearTimeout(fontTimeout);
       cancelAnimationFrame(frame);
       // Do not spend the one-shot entrance while fonts or a background tab hide it.

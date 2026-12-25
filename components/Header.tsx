@@ -20,10 +20,8 @@ export function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
 
-    const main = document.querySelector<HTMLElement>("main");
-    const footer = document.querySelector<HTMLElement>("footer");
-    if (main) main.inert = open;
-    if (footer) footer.inert = open;
+    const behindMenu = document.querySelectorAll<HTMLElement>("main, footer, .mobile-cta");
+    behindMenu.forEach((element) => { element.inert = open; });
 
     if (open) {
       requestAnimationFrame(() => {
@@ -50,8 +48,7 @@ export function Header() {
 
     return () => {
       document.body.style.overflow = "";
-      if (main) main.inert = false;
-      if (footer) footer.inert = false;
+      behindMenu.forEach((element) => { element.inert = false; });
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onBreakpoint);
     };

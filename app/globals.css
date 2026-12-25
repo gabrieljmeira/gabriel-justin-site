@@ -132,6 +132,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+  transition-property: opacity; /* Visible at once, so the first link can take focus. */
 }
 .mobile-menu nav {
   width: min(100% - 32px, var(--max));
@@ -764,7 +765,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
   min-height: 52px;
   padding: 14px 15px;
   resize: vertical;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 0;
   background: var(--surface-2);
   color: var(--text);
@@ -772,7 +773,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
 }
 .briefing-form textarea { min-height: 130px; }
 .briefing-form input::placeholder,
-.briefing-form textarea::placeholder { color: #727670; }
+.briefing-form textarea::placeholder { color: var(--muted-2); }
 .briefing-form input:focus,
 .briefing-form textarea:focus {
   border-color: var(--accent);
@@ -795,7 +796,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
   padding: 0 14px !important;
   display: flex !important;
   align-items: center;
-  border: 1px solid var(--line) !important;
+  border: 1px solid var(--line-control) !important;
   cursor: pointer;
 }
 .radio-option input {
@@ -987,6 +988,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* Same reset when the visitor pauses animations on the site. */
+html[data-motion="reduced"] { scroll-behavior: auto; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
 
 
@@ -2458,6 +2466,7 @@ body { padding-bottom: 72px; }
   --surface-3: #2a241c;
   --surface-warm: #1a1612;
   --line: #3a332a;
+  --line-control: #7d725f; /* Form fields and controls: at least 3:1 on every dark background. */
   --line-soft: #28231c;
   --text: #f3ede0;
   --text-soft: #d8d1c2;
@@ -2592,7 +2601,7 @@ main { counter-reset: sec; }
 
 /* ---------- Detalhes ---------- */
 ::selection { background: var(--accent); color: var(--bg); }
-a:not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .footer-brand span, .brand-dot { color: var(--accent); }
 
 /* Valores: alinhar topo, preço e CTA entre os dois formatos */

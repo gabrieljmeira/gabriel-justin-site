@@ -14,7 +14,8 @@ export function parseFormat(value: unknown): SiteFormat {
   return value === "landing-page" || value === "institucional" ? value : "";
 }
 export function normalize(value: string) {
-  return value.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim();
+  // With the u flag this only matches lone surrogates, which make encodeURIComponent throw.
+  return value.replace(/[\ud800-\udfff]/gu, "\ufffd").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim();
 }
 export function validateStep(data: BriefingData, step: number): BriefingErrors {
   const errors: BriefingErrors = {};

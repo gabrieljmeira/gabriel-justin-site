@@ -41,6 +41,12 @@ test("normalização e mensagem preservam conteúdo sem controles invisíveis", 
   assert.ok(message.includes(valid.references));
   assert.ok(buildMessage({ ...valid, format: "", references: "" }).includes("ainda não separei referências"));
 });
+test("emoji cortado ao meio não derruba o link do WhatsApp", () => {
+  assert.equal(normalize("abc\ud83d"), "abc\ufffd");
+  assert.equal(normalize("\ude42abc 🙂"), "\ufffdabc 🙂");
+  const restored = parseDraft(draft({ ...valid, goal: "Receber pedidos \ud83d" }), now).data;
+  assert.doesNotThrow(() => whatsappUrl(buildMessage(restored)));
+});
 test("somente formatos conhecidos entram na mensagem", () => {
   for (const input of [null, undefined, "outro", "<script>", {}, []]) assert.equal(parseFormat(input), "");
   assert.equal(parseFormat("institucional"), "institucional");

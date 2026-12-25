@@ -40,12 +40,20 @@ test("animações começam ativas e somente a pausa escolhida pelo visitante as 
   reloadPreference();
   assert.equal(states.at(-1), true, "sem escolha salva e sem movimento reduzido, animações ativas");
   media.matches = true;
+  media.dispatchEvent(new Event("change"));
+  assert.equal(states.at(-1), false, "sem escolha salva, mudar o sistema com a página aberta vale na hora");
+  media.matches = false;
+  media.dispatchEvent(new Event("change"));
+  assert.equal(states.at(-1), true, "voltar o sistema ao normal reativa as animações");
+  media.matches = true;
   reloadPreference();
   assert.equal(states.at(-1), false, "sem escolha salva, o movimento reduzido do sistema desativa as animações");
   setMotionPreference("full");
   assert.equal(states.at(-1), true, "escolha explícita de ativar vale mesmo com movimento reduzido no sistema");
 
   const count = states.length;
+  media.dispatchEvent(new Event("change"));
+  assert.equal(states.length, count, "com escolha explícita, mudar o sistema não reinicia as animações");
   unsubscribe();
   events.dispatchEvent(new Event(MOTION_CHANGE));
   media.dispatchEvent(new Event("change"));
