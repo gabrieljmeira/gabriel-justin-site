@@ -74,15 +74,16 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
   const [index, setIndex] = useState(0);
   const [enhanced, setEnhanced] = useState(false);
   const startX = useRef<number | null>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const refocus = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const refocus = useRef("");
 
   useEffect(() => setEnhanced(true), []);
-  // The card that leaves becomes inert and drops focus, so the new card's link takes it.
+  // With the arrow keys, focus follows the selection: the card that leaves becomes inert and
+  // would drop it, and a tab would keep it on the service that is no longer shown.
   useEffect(() => {
     if (!refocus.current) return;
-    refocus.current = false;
-    stage.current?.querySelector<HTMLElement>('[data-position="active"] a')?.focus();
+    root.current?.querySelector<HTMLElement>(refocus.current)?.focus();
+    refocus.current = "";
   }, [index]);
 
   const go = (step: number) => setIndex((current) => (current + step + count) % count);
@@ -91,7 +92,8 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
-    refocus.current = (event.target as Element).closest("article") !== null;
+    const target = event.target as Element;
+    refocus.current = target.closest("article") ? '[data-position="active"] a' : target.closest(`.${s.tabs}`) ? "[aria-current]" : "";
     go(event.key === "ArrowRight" ? 1 : -1);
   }
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -106,6 +108,7 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
 
   return (
     <div
+      ref={root}
       className={s.carousel}
       data-enhanced={enhanced ? "" : undefined}
       role="group"
@@ -113,7 +116,16 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
       aria-label="Serviços e valores"
       onKeyDown={onKeyDown}
     >
-      <div ref={stage} className={s.stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
+      {enhanced && (
+        <div className={s.tabs}>
+          {list.map((offer, i) => (
+            <button type="button" key={offer.name} onClick={() => setIndex(i)} aria-current={i === index ? "true" : undefined}>
+              {offer.name}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={s.stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp}>
         {list.map((offer, i) => {
           const position = !enhanced ? undefined : i === index ? "active" : i === (index + 1) % count ? "next" : "hidden";
           return (
@@ -178,22 +190,7 @@ export function PricingCarousel({ directContact }: { directContact: string }) {
         )}
       </div>
 
-      {enhanced && (
-        <>
-          <div className={s.dots}>
-            {list.map((offer, i) => (
-              <button
-                type="button"
-                key={offer.name}
-                onClick={() => setIndex(i)}
-                aria-label={`Ver ${offer.name}`}
-                aria-current={i === index ? "true" : undefined}
-              />
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">{list[index].name}, {index + 1} de {count}</p>
-        </>
-      )}
+      {enhanced && <p className="sr-only" aria-live="polite">{list[index].name}, {index + 1} de {count}</p>}
     </div>
   );
 }
