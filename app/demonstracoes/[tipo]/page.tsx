@@ -82,7 +82,7 @@ export default async function ExamplePage({ params }: { params: Promise<{ tipo: 
       </section>
 
       <div className="demo-cta">
-        <Link className="button button-primary button-action" href={`/projeto/?formato=${tipo}`}>Quero conversar sobre este formato</Link>
+        <Link className="button button-primary button-arrow" href={`/projeto/?formato=${tipo}`}>Quero conversar sobre este formato</Link>
         <Link className="editorial-link" href="/#valores">Ver valores <span aria-hidden="true">→</span></Link>
       </div>
     </main>
