@@ -224,8 +224,8 @@ export default function Home() {
           <div className="final-cta-grid">
             <p>Três perguntas, e a conversa segue no WhatsApp.</p>
             <div className="brief-actions">
-              <Link className="button button-primary button-action" href="/projeto/">Contar meu projeto em 3 etapas</Link>
-              <a className="button button-secondary button-arrow" href={directContact} target="_blank" rel="noreferrer">
+              <Link className="button button-primary button-arrow" href="/projeto/">Contar meu projeto em 3 etapas</Link>
+              <a className="button button-secondary button-action" href={directContact} target="_blank" rel="noreferrer">
                 Ir direto para o WhatsApp
               </a>
             </div>
