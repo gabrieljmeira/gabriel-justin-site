@@ -35,6 +35,15 @@ A configuração vive em lib/site.ts e lib/seo.ts. Não adicionar Disallow geral
 
 Landing page: a partir de R$ 600. Institucional: até cinco páginas, a partir de R$ 1.300. Dashboards: a partir de R$ 700, aumentando conforme as funcionalidades. Sistemas: sem preço fixo, valor conforme a necessidade (não publicar número). Domínio/hospedagem no primeiro ano; renovação R$ 300/ano. Domínio no nome do cliente, projeto inicial e renovação anual pagos por Pix (sem cartão por enquanto), conceito em até 48h e entrega em até sete dias úteis após confirmação e materiais. Não adicionar garantias ou serviços sem aprovação.
 
+O que cada card informa em "Inclui" (textos aprovados, em `components/PricingCarousel.tsx`):
+
+- Landing page: apresentação da oferta e do que está incluído; etapas e condições para contratar; botões de contato pelo WhatsApp.
+- Site institucional: páginas para empresa, serviços e contato; menu de navegação entre as páginas; botões de contato pelo WhatsApp.
+- Dashboard: indicadores e gráficos escolhidos junto com o cliente; telas organizadas para consultar no dia a dia; os dados do negócio reunidos em um só lugar.
+- Sistema: telas e funções desenhadas a partir do processo do cliente; cadastros e acompanhamento do que ele precisa controlar; escopo definido depois da conversa.
+
+Experiência informada na seção Sobre: "Trabalho com sites há cerca de um ano, aqui do Rio Grande do Sul", confirmada em 25/12/2026. Atualizar a frase com o passar do tempo.
+
 ## Briefing e privacidade
 
 Sem opção de rascunho, respostas ficam apenas em memória. O visitante pode optar por sessionStorage nesta aba, com expiração em duas horas sem alterações e remoção acessível. Rascunhos são validados por versão, formato, tamanho, etapa e prazo; o navegador pode bloquear ou restaurar sessões segundo suas próprias regras.
