@@ -178,7 +178,6 @@
 .meta { display: grid; align-content: end; gap: 10px; }
 .meta h3 { margin: 4px 0 0; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.04; }
 .meta p { margin: 0; max-width: 36ch; color: var(--text-soft); line-height: 1.6; }
-.note { color: var(--muted) !important; font-size: .85rem; }
 .tag { color: var(--muted); font: 400 .9rem/1.4 var(--font-sans); }
 .meta :global(.format-link) { margin-top: 8px; }
 
