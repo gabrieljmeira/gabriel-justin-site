@@ -24,10 +24,10 @@ const questionsContact = whatsappUrl(
 );
 
 const faq = [
-  { question: "Como funciona o atendimento?", answer: "Tudo pelo WhatsApp. Eu respondo por lá e vou mostrando o andamento do projeto até a entrega." },
+  { question: "Como funciona o atendimento?", answer: "Principalmente pelo WhatsApp. Eu respondo por lá e vou mostrando o andamento do projeto até a entrega. Se preferir, também pode escrever por e-mail." },
   { question: "Atende empresas de qualquer área?", answer: "Sim. Atendo qualquer empresa que precise de um site, de um dashboard ou de um sistema. Antes de começar, a gente conversa para eu entender o seu negócio e o que o projeto precisa resolver." },
   { question: "O que preciso enviar para começar?", answer: "O básico é o que o negócio faz, o objetivo do site e os materiais que você já tem, como logo, fotos e textos. Se algo ainda não existir, como a logo, a gente conversa antes de começar para ver o que falta." },
-  { question: "Como sei quanto vai custar o meu projeto?", answer: "Landing pages e sites institucionais partem dos valores da tabela acima. Dashboards e sistemas dependem das funcionalidades, então o valor é definido depois que eu entender a necessidade. Em todos os casos, o valor final e o escopo ficam combinados antes do início." },
+  { question: "Como sei quanto vai custar o meu projeto?", answer: "Landing pages, sites institucionais e dashboards partem dos valores mostrados acima. Nos dashboards, o valor aumenta conforme as funcionalidades. Nos sistemas, ele é definido depois que eu entender a necessidade. Em todos os casos, o valor final e o escopo ficam combinados antes do início." },
 ];
 
 export const metadata = { alternates: { canonical: "/" } };
