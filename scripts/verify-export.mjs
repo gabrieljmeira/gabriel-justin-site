@@ -53,6 +53,7 @@ assert.ok(!pricing.includes('aria-roledescription="carrossel"'), "prices are not
 assert.deepEqual([...pricing.matchAll(/<h3>([^<]+)<\/h3>/g)].map((match) => match[1]), ["Landing page", "Site institucional", "Dashboard", "Sistema"], "four services listed");
 assert.equal((pricing.match(/>Inclui</g) ?? []).length, 4, "each service says what it includes");
 assert.ok(!pricing.includes("Ideal para"), "shorter cards");
+assert.equal((pricing.match(/>Pedir orçamento em 3 etapas/g) ?? []).length, 2, "site buttons say they open the three-step form");
 const serviceButtons = [...home.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*>Conversar sobre (dashboard|sistema)/g)];
 assert.equal(serviceButtons.length, 2, "dashboard and system contact buttons");
 for (const [, href, service] of serviceButtons) assert.ok(new URL(href.replaceAll("&amp;", "&")).searchParams.get("text").includes(`um ${service}`), `WhatsApp message asks for ${service}`);

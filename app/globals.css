@@ -1857,11 +1857,9 @@ main {
   transition: opacity var(--dur-base) var(--ease-base), transform var(--dur-base) var(--ease-base), visibility var(--dur-base);
 }
 .mobile-cta.is-visible { opacity: 1; visibility: visible; transform: none; }
-body { padding-bottom: 72px; }
-@media (min-width: 900px) {
-  .mobile-cta { display: none; }
-  body { padding-bottom: 0; }
-}
+/* O espaço do botão fixo fica dentro do rodapé, com o fundo dele: sem faixa solta quando o botão sai. */
+@media (max-width: 899px) { .site-footer { padding-bottom: 72px; } }
+@media (min-width: 900px) { .mobile-cta { display: none; } }
 
 /* ==========================================================================
    V6 · AUTORAL
@@ -2132,3 +2130,7 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 @media (min-width: 760px) {
   .terms > div { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; align-items: baseline; }
 }
+
+/* Formato escolhido no briefing, com o valor inicial à vista. */
+.briefing-choice { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 4px; color: var(--text-soft); line-height: 1.5; }
+.briefing-choice strong { color: var(--text); }

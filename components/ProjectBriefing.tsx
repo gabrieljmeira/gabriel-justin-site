@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getMotionState } from "@/lib/motion-preference";
 import { SITE, whatsappUrl } from "@/lib/site";
+import { STARTING_PRICES, formatPrice } from "@/lib/prices";
 import {
   LIMITS, MAX_WHATSAPP_URL, DRAFT_KEY, DRAFT_TTL, initialData,
   buildMessage, parseDraft, parseFormat, reachableStep, validateAll, validateStep, formatLabels,
@@ -198,7 +199,7 @@ export function ProjectBriefing() {
         <div className="briefing-progress-meta"><span>Seu projeto</span><span aria-hidden="true">0{step} / 03</span></div>
         <div className="progress-track" role="progressbar" aria-label="Progresso do briefing" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step} aria-valuetext={`Etapa ${step} de 3`}><span style={{ transform: `scaleX(${step / 3})` }} /></div>
       </div>
-      {data.format && <p className="form-note">Formato de interesse: {formatLabels[data.format]}.</p>}
+      {data.format && <p className="briefing-choice"><strong>{formatLabels[data.format]}</strong>{`, a partir de ${formatPrice(STARTING_PRICES[data.format])}. Valor final e escopo combinados antes do início.`}</p>}
       <form className="briefing-form" onSubmit={next} noValidate>
         {step === 1 && <>
           <div key={step} className="question-heading step-enter"><span>01</span><div>

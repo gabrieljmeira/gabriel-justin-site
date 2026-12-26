@@ -27,7 +27,7 @@ function offers(): Offer[] {
       price: { prefix: "A partir de", value: STARTING_PRICES["landing-page"] },
       includes: ["Apresentação da oferta e do que está incluído", "Etapas e condições para contratar", "Botões de contato pelo WhatsApp"],
       deadline: siteDeadline,
-      cta: { label: "Solicitar orçamento", href: "/projeto/?formato=landing-page" },
+      cta: { label: "Pedir orçamento em 3 etapas", href: "/projeto/?formato=landing-page" },
     },
     {
       name: "Site institucional",
@@ -35,7 +35,7 @@ function offers(): Offer[] {
       price: { prefix: "A partir de", value: STARTING_PRICES.institucional },
       includes: ["Páginas para empresa, serviços e contato", "Menu de navegação entre as páginas", "Botões de contato pelo WhatsApp"],
       deadline: siteDeadline,
-      cta: { label: "Solicitar orçamento", href: "/projeto/?formato=institucional" },
+      cta: { label: "Pedir orçamento em 3 etapas", href: "/projeto/?formato=institucional" },
     },
     {
       name: "Dashboard",
