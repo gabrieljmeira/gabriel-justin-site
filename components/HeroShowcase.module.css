@@ -13,7 +13,7 @@
 .chrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .3; }
 /* The notice that this is a made-up business must stay readable while the mockup shrinks. */
 .chrome em { margin-left: auto; font: 500 max(11px, 1.3cqw)/1 var(--font-sans); font-style: normal; opacity: .8; }
-.chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 1.3cqw/1 ui-monospace, Menlo, monospace; opacity: .75; }
+.chrome span { margin-left: 2cqw; padding: .6cqw 2.2cqw; border-radius: 3cqw; background: rgba(0, 0, 0, .07); font: 400 max(9px, 1.3cqw)/1 ui-monospace, Menlo, monospace; opacity: .75; }
 
 .viewport { position: relative; height: 60cqw; overflow: hidden; }
 .page { display: flex; flex-direction: column; }
@@ -34,3 +34,26 @@
 .slots p { display: flex; justify-content: space-between; margin: 0; padding-bottom: 1.1cqw; border-bottom: 1px solid #d5e6e0; font-weight: 500; }
 .slots p span { opacity: .65; font-weight: 400; }
 .slots em { margin-top: .8cqw; padding: 1.3cqw 0; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 1.7cqw/1 var(--font-sans); text-align: center; }
+
+/* Celular: como nas demonstrações, o mockup vira a versão de celular do site. Só abaixo de 900px,
+   onde o topo tem uma coluna; ao lado do texto, a versão de celular ficaria grande demais. */
+@media (max-width: 899px) {
+  @container (max-width: 460px) {
+    .chrome { height: auto; gap: 1.6cqw; padding: 2.4cqw 3.5cqw; }
+    .chrome i { width: 2cqw; height: 2cqw; }
+    .chrome span { padding: 1.4cqw 2.6cqw; font-size: 3.2cqw; }
+    .viewport { height: auto; }
+    .nav { height: auto; padding: 4cqw 4.5cqw 0; font-size: 3.4cqw; }
+    .nav b { font-size: 5.4cqw; }
+    .nav span { display: none; }
+    .nav u { padding: 2.4cqw 3cqw; }
+    .hero { height: auto; grid-template-columns: minmax(0, 1fr); gap: 3.5cqw; padding: 4.5cqw; }
+    .copy small { font-size: 3.5cqw; }
+    .headline { margin: 2cqw 0 0; font-size: 9cqw; }
+    .copy p, .btn { display: none; }
+    .slots { gap: 1.8cqw; padding: 3.5cqw; font-size: 3.7cqw; }
+    .slots b { font-size: 4.2cqw; }
+    .slots p { padding-bottom: 1.8cqw; }
+    .slots em { padding: 2.4cqw 0; font-size: 3.8cqw; }
+  }
+}
