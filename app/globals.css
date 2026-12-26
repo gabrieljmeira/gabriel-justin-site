@@ -2102,3 +2102,14 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 .draft-choice input { width: 18px; height: 18px; margin-top: 0; }
 .desktop-nav a { min-width: 44px; justify-content: center; }
 .legal-summary a[href*="privacy-policy"] { display: inline-block; padding-block: 12px; }
+
+/* Texto ampliado a 200%: nada provoca rolagem lateral. */
+h1, h2, h3 { overflow-wrap: break-word; }
+.steps { grid-template-columns: minmax(0, 1fr); }
+.step-item { grid-template-columns: minmax(0, 1fr); min-width: 0; overflow-wrap: break-word; }
+.mobile-menu nav > a { overflow-wrap: anywhere; }
+.footer-privacy[href^="mailto:"], a[href^="mailto:"] { overflow-wrap: anywhere; min-width: 0; white-space: normal; }
+.footer-compact > *, .footer-actions > *, .final-cta-grid > * { min-width: 0; }
+.final-cta .button { min-width: 0; white-space: normal; }
+@media (max-width: 759px) { .footer-compact { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; } }
+@media (max-width: 899px) { .final-cta-grid { grid-template-columns: minmax(0, 1fr); } }
