@@ -5,7 +5,8 @@ import s from "./Showcase.module.css";
 export function MockApp({ concept }: { concept: AppConcept }) {
   const max = Math.max(...concept.bars, 1);
   return (
-    <div className={`${s.mock} ${s[concept.kind]}`} aria-hidden="true">
+    <div className={s.frame} aria-hidden="true">
+    <div className={`${s.mock} ${s[concept.kind]}`}>
       <div className={s.chrome}><i /><i /><i /><span>{concept.url}</span></div>
       <div className={s.app}>
         <div className={s.side}>
@@ -31,6 +32,7 @@ export function MockApp({ concept }: { concept: AppConcept }) {
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 }

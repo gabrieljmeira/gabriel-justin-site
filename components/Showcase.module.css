@@ -181,3 +181,41 @@
   .demos li[data-kind="site"] { grid-column: span 2; }
   .demos li[data-kind="app"] { grid-column: span 3; }
 }
+
+/* Telas estreitas: o mockup vira a versão de celular do site, com texto legível. */
+.frame { container-type: inline-size; width: 100%; min-width: 0; }
+@container (max-width: 460px) {
+  .mock { aspect-ratio: auto; }
+  .chrome { display: none; }
+  .page { gap: 4cqw; padding: 4.5cqw; }
+  .nav { font-size: 3.4cqw; }
+  .nav b { font-size: 5.4cqw; }
+  .nav span { display: none; }
+  .nav u { padding: 2.4cqw 3cqw; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 3.5cqw; }
+  .copy small { font-size: 3.5cqw; }
+  .headline { margin: 2cqw 0 3cqw; font-size: 9cqw; }
+  .oficina .headline { font-size: 10cqw; }
+  .copy p { display: none; }
+  .btn { display: none; }
+  .art { gap: 1.8cqw; padding: 3.5cqw; font-size: 3.7cqw; }
+  .art b { font-size: 4.2cqw; }
+  .art p { padding-bottom: 1.8cqw; }
+  .art em { padding: 2.4cqw 0; font-size: 3.8cqw; }
+  .eventos .art { border-radius: 4cqw; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { flex-direction: row; padding: 4cqw 5cqw; }
+  .side b { margin: 0; font-size: 5.4cqw; }
+  .side span { display: none; }
+  .main { gap: 4cqw; padding: 4cqw 5cqw 5cqw; }
+  .top strong { font-size: 6cqw; }
+  .top u { padding: 2.4cqw 3cqw; font-size: 3.5cqw; }
+  .kpis { gap: 2cqw; }
+  .kpis div { padding: 3cqw; border-radius: 2cqw; }
+  .kpis small { font-size: 3.1cqw; }
+  .kpis strong { margin-top: 2cqw; font-size: 6.4cqw; }
+  .bars { flex: none; height: 28cqw; }
+  .table div { flex: none; height: 9.5cqw; grid-template-columns: 13cqw minmax(0, 1fr) auto; padding: 0 3cqw; font-size: 3.6cqw; }
+  .table span:first-child { font-size: 3.2cqw; }
+  .table em { padding: 1.4cqw 2.4cqw; font-size: 3cqw; }
+}

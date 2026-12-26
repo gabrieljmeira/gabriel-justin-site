@@ -5,7 +5,8 @@ import s from "./Showcase.module.css";
 // caption carries the information for assistive technology.
 export function MockSite({ concept }: { concept: Concept }) {
   return (
-    <div className={`${s.mock} ${s[concept.kind]}`} aria-hidden="true">
+    <div className={s.frame} aria-hidden="true">
+    <div className={`${s.mock} ${s[concept.kind]}`}>
       <div className={s.chrome}><i /><i /><i /><span>{concept.url}</span></div>
       <div className={s.page}>
         <div className={s.nav}>
@@ -27,6 +28,7 @@ export function MockSite({ concept }: { concept: Concept }) {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
