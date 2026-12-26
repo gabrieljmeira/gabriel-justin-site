@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { FaqList } from "@/components/FaqList";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingTable } from "@/components/PricingTable";
@@ -63,6 +64,7 @@ export default function Home() {
     <>
       <Header />
       <SmoothScroll />
+      <ScrollReveal />
       <main id="conteudo" tabIndex={-1} className={desktop.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
@@ -108,7 +110,7 @@ export default function Home() {
         <section className="section-base section-showcase reveal-section" id="demonstracoes" aria-labelledby="examples-title">
           <div className="shell editorial-grid">
             <div className="section-content">
-              <header className="section-heading">
+              <header className="section-heading" data-reveal>
                 <h2 id="examples-title">Exemplos e projetos feitos por mim.</h2>
               </header>
               <Showcase />
@@ -119,7 +121,7 @@ export default function Home() {
         <section className="section-pricing reveal-section" id="valores" aria-labelledby="pricing-title">
           <div className="shell editorial-grid">
             <div className="section-content">
-              <header className="section-heading pricing-heading">
+              <header className="section-heading pricing-heading" data-reveal>
                 <h2 id="pricing-title">Quanto custa.</h2>
               </header>
 
@@ -154,7 +156,7 @@ export default function Home() {
         <section className="section-process reveal-section" id="processo" aria-labelledby="process-title">
           <div className="shell editorial-grid">
             <div className="section-content">
-              <header className="section-heading process-heading-v3">
+              <header className="section-heading process-heading-v3" data-reveal>
                 <h2 id="process-title">Como o projeto acontece.</h2>
               </header>
 
@@ -167,11 +169,11 @@ export default function Home() {
         <section className="section-about reveal-section" id="sobre" aria-labelledby="about-title">
           <div className="shell editorial-grid">
             <div className="section-content about-content">
-              <header className="section-heading about-heading">
+              <header className="section-heading about-heading" data-reveal>
                 <h2 id="about-title">Quem vai fazer o seu site.</h2>
               </header>
 
-              <div className="about-copy-grid">
+              <div className="about-copy-grid" data-reveal>
                 <div className="about-lead">
                   <p>Do primeiro contato à publicação, você fala direto comigo.</p>
                 </div>
@@ -189,7 +191,7 @@ export default function Home() {
         <section className="section-faq reveal-section" id="faq" aria-labelledby="faq-title">
           <div className="shell editorial-grid">
             <div className="section-content">
-              <header className="section-heading faq-heading">
+              <header className="section-heading faq-heading" data-reveal>
                 <h2 id="faq-title">Perguntas frequentes.</h2>
               </header>
 
@@ -204,9 +206,9 @@ export default function Home() {
 
         <section className="final-cta reveal-section" id="contato" aria-labelledby="start-title">
           <div className="shell">
-          <h2 id="start-title">Conte sobre o site que sua empresa precisa.</h2>
+          <h2 id="start-title" data-reveal>Conte sobre o site que sua empresa precisa.</h2>
 
-          <div className="final-cta-grid">
+          <div className="final-cta-grid" data-reveal>
             <p>Três perguntas, e a conversa segue no WhatsApp.</p>
             <div className="brief-actions">
               <Link className="button button-primary button-arrow" href="/projeto/">Contar meu projeto em 3 etapas</Link>

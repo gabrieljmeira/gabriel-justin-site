@@ -75,11 +75,18 @@
   .hero.hero { padding-top: 24px; padding-bottom: 56px; }
 }
 
-/* Só o mockup entra, sem opacidade para não atrasar o LCP; o texto já pintado não se move. */
+/* Entrada do topo em CSS, desde a primeira pintura, para nada saltar depois. O título e o mockup só se
+   movem, sem opacidade para não atrasar o LCP; o restante também aparece, um depois do outro. */
 @media (prefers-reduced-motion: no-preference) {
-  .grid > figure { animation: hero-figure 400ms var(--ease-enter) both; }
+  .title, .grid > figure { animation: hero-rise 400ms ease-out backwards; }
+  .copy > p, .prices, .actions { animation: hero-appear 400ms ease-out backwards; }
+  .copy > p:first-child { animation-delay: 100ms; }
+  .prices { animation-delay: 200ms; }
+  .actions { animation-delay: 300ms; }
+  .copy > .conditions { animation-delay: 400ms; }
 }
-@keyframes hero-figure { from { transform: translateY(12px); } }
+@keyframes hero-rise { from { transform: translateY(12px); } }
+@keyframes hero-appear { from { opacity: 0; transform: translateY(12px); } }
 
 @media (min-width: 900px) {
   .delivery { position: relative; }

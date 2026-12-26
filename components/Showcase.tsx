@@ -20,7 +20,7 @@ export function Showcase() {
   return (
     <div className={s.showcase}>
       {/* Projeto real (não fictício): painel de gestão de uma loja de cartas. */}
-      <article className={s.feature}>
+      <article className={s.feature} data-reveal>
         <div className={s.print}>
           <img
             src="/dashboard-rocket-tcg.webp"
@@ -48,7 +48,7 @@ export function Showcase() {
 
       <ul className={s.demos}>
         {concepts.map((concept) => (
-          <li key={concept.kind} data-kind="site">
+          <li key={concept.kind} data-kind="site" data-reveal>
             <div className={s.shot}><MockSite concept={concept} /></div>
             <h3>{concept.name}</h3>
             <p>Demonstrativo, {concept.format.toLowerCase()}</p>
@@ -58,7 +58,7 @@ export function Showcase() {
           </li>
         ))}
         {appConcepts.map((concept) => (
-          <li key={concept.kind} data-kind="app">
+          <li key={concept.kind} data-kind="app" data-reveal>
             <div className={s.shot}><MockApp concept={concept} /></div>
             <h3>{concept.name}</h3>
             <p>Demonstrativo, {concept.format.toLowerCase()}</p>

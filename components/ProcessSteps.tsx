@@ -10,7 +10,7 @@ export function ProcessSteps() {
   return (
     <ol className="steps">
       {steps.map((step) => (
-        <li className="step-item" key={step.title}>
+        <li className="step-item" key={step.title} data-reveal>
           <h3>{step.title}</h3>
           <p>{step.description}</p>
         </li>
