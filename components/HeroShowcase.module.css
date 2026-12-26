@@ -18,22 +18,22 @@
 .viewport { position: relative; height: 60cqw; overflow: hidden; }
 .page { display: flex; flex-direction: column; }
 
-.nav { flex: none; height: 6.4cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; font: 500 1.5cqw/1 var(--font-sans); }
-.nav b { margin-right: auto; font: 700 2.5cqw/1 var(--font-display); }
+.nav { flex: none; height: 6.4cqw; display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; font: 500 max(1.5cqw, 9px)/1 var(--font-sans); }
+.nav b { margin-right: auto; font: 700 max(2.5cqw, 12px)/1 var(--font-display); }
 .nav span { opacity: .7; }
 .nav u { padding: 1.1cqw 2cqw; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); text-decoration: none; font-weight: 600; }
 
 .hero { flex: none; height: 49.6cqw; display: grid; grid-template-columns: 1.15fr .85fr; gap: 4cqw; align-items: center; padding: 0 4cqw; }
-.copy small { display: block; font: 600 1.5cqw/1 var(--font-sans); color: var(--c-acc); }
+.copy small { display: block; font: 600 max(1.5cqw, 9px)/1 var(--font-sans); color: var(--c-acc); }
 .headline { margin: 1.4cqw 0 1.6cqw; font: 600 5.6cqw/1.04 var(--font-display); letter-spacing: -.02em; }
-.copy p { margin: 0 0 2.4cqw; font-size: 1.9cqw; line-height: 1.4; opacity: .75; }
-.btn { display: inline-block; padding: 1.5cqw 2.8cqw; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 1.7cqw/1 var(--font-sans); }
+.copy p { margin: 0 0 2.4cqw; font-size: max(1.9cqw, 10px); line-height: 1.4; opacity: .75; }
+.btn { display: inline-block; padding: 1.5cqw 2.8cqw; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 max(1.7cqw, 9px)/1 var(--font-sans); }
 
-.slots { display: grid; gap: 1.3cqw; padding: 2.8cqw; border-radius: 1.4cqw; background: #fff; font-size: 1.7cqw; }
-.slots b { font: 700 1.9cqw/1.2 var(--font-sans); margin-bottom: .6cqw; }
+.slots { display: grid; gap: 1.3cqw; padding: 2.8cqw; border-radius: 1.4cqw; background: #fff; font-size: max(1.7cqw, 9px); }
+.slots b { font: 700 max(1.9cqw, 10px)/1.2 var(--font-sans); margin-bottom: .6cqw; }
 .slots p { display: flex; justify-content: space-between; margin: 0; padding-bottom: 1.1cqw; border-bottom: 1px solid #d5e6e0; font-weight: 500; }
 .slots p span { opacity: .65; font-weight: 400; }
-.slots em { margin-top: .8cqw; padding: 1.3cqw 0; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 1.7cqw/1 var(--font-sans); text-align: center; }
+.slots em { margin-top: .8cqw; padding: 1.3cqw 0; border-radius: 1cqw; background: var(--c-acc); color: var(--c-on); font: 600 max(1.7cqw, 9px)/1 var(--font-sans); text-align: center; }
 
 /* Celular: como nas demonstrações, o mockup vira a versão de celular do site. Só abaixo de 900px,
    onde o topo tem uma coluna; ao lado do texto, a versão de celular ficaria grande demais. */
