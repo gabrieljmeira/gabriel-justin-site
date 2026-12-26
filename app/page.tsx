@@ -9,6 +9,7 @@ import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingCarousel } from "@/components/PricingCarousel";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
+import { STARTING_PRICES, formatPrice } from "@/lib/prices";
 import hero from "./Hero.module.css";
 import { MobileCta } from "@/components/MobileCta";
 import { Showcase } from "@/components/Showcase";
@@ -29,6 +30,13 @@ const faq = [
   { question: "Como sei quanto vai custar o meu projeto?", answer: "Landing pages, sites institucionais e dashboards partem dos valores mostrados acima. Nos dashboards, o valor aumenta conforme as funcionalidades. Nos sistemas, ele é definido depois que eu entender a necessidade. Em todos os casos, o valor final e o escopo ficam combinados antes do início." },
 ];
 
+// Os mesmos valores da seção Valores, já na primeira tela.
+const heroPrices = [
+  ["Landing page", STARTING_PRICES["landing-page"]],
+  ["Site institucional", STARTING_PRICES.institucional],
+  ["Dashboard", STARTING_PRICES.dashboard],
+] as const;
+
 export const metadata = { alternates: { canonical: "/" } };
 
 const structuredData = {
@@ -37,9 +45,9 @@ const structuredData = {
     { "@type": "Person", "@id": `${SITE.url}/#gabriel`, name: SITE.name, url: SITE.url, telephone: "+5551984402298" },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "pt-BR", publisher: { "@id": `${SITE.url}/#gabriel` } },
     ...[
-      { name: "Landing page profissional", id: "landing-page", minPrice: 600 },
-      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: 1300 },
-      { name: "Dashboards sob medida", id: "dashboards", minPrice: 700 },
+      { name: "Landing page profissional", id: "landing-page", minPrice: STARTING_PRICES["landing-page"] },
+      { name: "Site institucional de até cinco páginas", id: "institucional", minPrice: STARTING_PRICES.institucional },
+      { name: "Dashboards sob medida", id: "dashboards", minPrice: STARTING_PRICES.dashboard },
     ].map((service) => ({
       "@type": "Service", "@id": `${SITE.url}/#${service.id}`,
       name: service.name, provider: { "@id": `${SITE.url}/#gabriel` },
@@ -75,10 +83,11 @@ export default function Home() {
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento. Também faço dashboards e sistemas sob medida.
                 </p>
 
-                <p className={hero.fact}>
-                  <strong>48h</strong>
-                  <span>para ver o primeiro conceito visual</span>
-                </p>
+                <ul className={hero.prices} aria-label="Valores iniciais">
+                  {heroPrices.map(([name, value]) => (
+                    <li key={name}><a href="#valores"><span>{name}</span><strong>{`a partir de ${formatPrice(value)}`}</strong></a></li>
+                  ))}
+                </ul>
 
                 <div className={hero.actions}>
                   <a className="button button-primary button-action" href={directContact} target="_blank" rel="noreferrer">
@@ -88,6 +97,10 @@ export default function Home() {
                     Contar meu projeto em 3 etapas
                   </Link>
                 </div>
+
+                <p className={hero.conditions}>
+                  Nos sites, o primeiro conceito sai em até 48h, e os 7 dias úteis contam após a confirmação e o envio dos materiais. O WhatsApp abre com uma mensagem pronta: nada é enviado sem você confirmar.
+                </p>
               </div>
             </div>
 
