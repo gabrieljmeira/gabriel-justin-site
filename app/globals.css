@@ -2110,3 +2110,10 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 .form-note, .form-error, .briefing-privacy, .draft-choice, .field-hint { font-size: .875rem; }
 .briefing-progress-meta, .question-heading > span, .legal-content-compact .legal-updated { font-size: .8125rem; }
 @media (max-width: 899px) { .button, .menu-toggle, .back-home { font-size: .875rem; } }
+
+/* Alvos de toque de pelo menos 44px. */
+.footer-whatsapp { width: 44px; height: 44px; flex: 0 0 44px; }
+.draft-choice { min-height: 44px; align-items: center; }
+.draft-choice input { width: 18px; height: 18px; margin-top: 0; }
+.desktop-nav a { min-width: 44px; justify-content: center; }
+.legal-summary a[href*="privacy-policy"] { display: inline-block; padding-block: 12px; }
