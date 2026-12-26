@@ -33,7 +33,7 @@ export function SmoothScroll() {
         lerp: MOTION.scrollLerp,
         smoothWheel: true,
         syncTouch: false,
-        // Motion is on by default; the site's pause control owns this preference.
+        // setup() already skips Lenis when the system asks for reduced motion.
         respectReducedMotion: false,
         stopInertiaOnNavigate: true,
         // Keep native anchor focus, URL hashes and keyboard navigation.

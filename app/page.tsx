@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { FaqList } from "@/components/FaqList";
@@ -64,7 +63,6 @@ export default function Home() {
   return (
     <>
       <Header />
-      <SiteMotion />
       <HeroEntrance />
       <SmoothScroll />
       <main id="conteudo" tabIndex={-1} className={desktop.page}>

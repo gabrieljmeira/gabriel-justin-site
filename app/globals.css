@@ -206,7 +206,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
     box-shadow var(--dur-base) var(--ease-base),
     transform var(--dur-fast) var(--ease-fast);
 }
-.button:active { transform: translateY(1px); }
 .button-primary {
   color: var(--bg);
   background:
@@ -795,7 +794,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
     transition-duration: 0.01ms !important;
   }
 }
-/* Same reset when the visitor pauses animations on the site. */
+/* Same reset for the data-motion attribute, which mirrors the system preference. */
 html[data-motion="reduced"] { scroll-behavior: auto; }
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
   animation-duration: 0.01ms !important;
