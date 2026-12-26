@@ -48,6 +48,11 @@ for (const text of ["a partir de R$ 600", "a partir de R$ 1.300", "a partir de R
 const showcase = home.slice(home.indexOf('id="demonstracoes"'), home.indexOf('id="valores"'));
 assert.ok(showcase.indexOf("Rocket TCG") < showcase.indexOf("Bella Eventos"), "real project comes before the demonstrations");
 assert.match(showcase, /href="https:\/\/wa\.me\/[^"]*dashboard[^"]*"[^>]*>Quero um painel assim/, "real project has its own contact button");
+const pricing = home.slice(home.indexOf('id="valores"'), home.indexOf('id="processo"'));
+assert.ok(!pricing.includes('aria-roledescription="carrossel"'), "prices are not hidden in a carousel");
+assert.deepEqual([...pricing.matchAll(/<h3>([^<]+)<\/h3>/g)].map((match) => match[1]), ["Landing page", "Site institucional", "Dashboard", "Sistema"], "four services listed");
+assert.equal((pricing.match(/>Inclui</g) ?? []).length, 4, "each service says what it includes");
+assert.ok(!pricing.includes("Ideal para"), "shorter cards");
 const serviceButtons = [...home.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*>Conversar sobre (dashboard|sistema)/g)];
 assert.equal(serviceButtons.length, 2, "dashboard and system contact buttons");
 for (const [, href, service] of serviceButtons) assert.ok(new URL(href.replaceAll("&amp;", "&")).searchParams.get("text").includes(`um ${service}`), `WhatsApp message asks for ${service}`);

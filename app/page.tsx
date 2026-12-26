@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
 import { FaqList } from "@/components/FaqList";
 import { HeroShowcase } from "@/components/HeroShowcase";
-import { PricingCarousel } from "@/components/PricingCarousel";
+import { PricingTable } from "@/components/PricingTable";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { SITE, whatsappUrl } from "@/lib/site";
 import { STARTING_PRICES, formatPrice } from "@/lib/prices";
@@ -132,7 +132,7 @@ export default function Home() {
                 <h2 id="pricing-title">Quanto custa.</h2>
               </header>
 
-              <PricingCarousel />
+              <PricingTable />
 
               <dl className="terms">
                 <div>
