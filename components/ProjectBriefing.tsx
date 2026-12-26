@@ -126,6 +126,12 @@ export function ProjectBriefing() {
     setErrors((current) => ({ ...current, [key]: undefined }));
     setCopyStatus(""); setConfirmClear(false);
   }
+  // Every step change goes through here, so the heading enters from the side it came from.
+  function goToStep(nextStep: number) {
+    if (nextStep === step) return;
+    setDirection(nextStep > step ? "forward" : "back");
+    setStep(nextStep);
+  }
   function focusInvalid() {
     requestAnimationFrame(() => containerRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
   }
@@ -133,14 +139,14 @@ export function ProjectBriefing() {
     const found = all ? validateAll(data) : validateStep(data, step);
     setErrors(found);
     if (!Object.keys(found).length) return true;
-    if (found.businessName || found.businessDescription) setStep(1);
-    else if (found.goal) setStep(2);
+    if (found.businessName || found.businessDescription) goToStep(1);
+    else if (found.goal) goToStep(2);
     focusInvalid();
     return false;
   }
   function moveTo(nextStep: number) {
-    setDirection(nextStep > step ? "forward" : "back");
-    setErrors({}); setStep(nextStep); setCopyStatus(""); setConfirmClear(false);
+    goToStep(nextStep);
+    setErrors({}); setCopyStatus(""); setConfirmClear(false);
     if (nextStep === 3 && data.references) setReferencesOpen(true);
     window.scrollTo({ top: 0, behavior: getMotionState().enabled ? "smooth" : "instant" });
   }
@@ -174,7 +180,7 @@ export function ProjectBriefing() {
     if (!confirmClear) { setConfirmClear(true); return; }
     setConfirmClear(false);
     try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* No persistence is required for the form. */ }
-    setSaveDraft(false); setData(initialData); setStep(1); setErrors({});
+    setSaveDraft(false); setData(initialData); goToStep(1); setErrors({});
     setReferencesOpen(false); setSummaryOpen(false); setCopyStatus("");
     setDraftStatus("Respostas e rascunho apagados.");
   }
