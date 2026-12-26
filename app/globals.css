@@ -2105,3 +2105,8 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 @media (max-width: 899px) {
   :where(main, footer) :where(a, button, input, textarea, summary) { scroll-margin-bottom: 80px; }
 }
+
+/* Tamanho mínimo do texto de interface. */
+.form-note, .form-error, .briefing-privacy, .draft-choice, .field-hint { font-size: .875rem; }
+.briefing-progress-meta, .question-heading > span, .legal-content-compact .legal-updated { font-size: .8125rem; }
+@media (max-width: 899px) { .button, .menu-toggle, .back-home { font-size: .875rem; } }
