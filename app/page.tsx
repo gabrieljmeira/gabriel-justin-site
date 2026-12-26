@@ -111,7 +111,6 @@ export default function Home() {
 
         <section className="section-base section-showcase reveal-section" id="demonstracoes" aria-labelledby="examples-title">
           <div className="shell editorial-grid">
-            <div className="section-rail"><p className="eyebrow">Demonstrações</p></div>
             <div className="section-content">
               <header className="section-heading">
                 <h2 id="examples-title">Exemplos e projetos feitos por mim.</h2>
@@ -123,10 +122,6 @@ export default function Home() {
 
         <section className="section-pricing reveal-section" id="valores" aria-labelledby="pricing-title">
           <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Valores</p>
-            </div>
-
             <div className="section-content">
               <header className="section-heading pricing-heading">
                 <h2 id="pricing-title">Quanto custa.</h2>
@@ -162,10 +157,6 @@ export default function Home() {
 
         <section className="section-process reveal-section" id="processo" aria-labelledby="process-title">
           <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Processo</p>
-            </div>
-
             <div className="section-content">
               <header className="section-heading process-heading-v3">
                 <h2 id="process-title">Como o projeto acontece.</h2>
@@ -179,10 +170,6 @@ export default function Home() {
 
         <section className="section-about reveal-section" id="sobre" aria-labelledby="about-title">
           <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Sobre</p>
-            </div>
-
             <div className="section-content about-content">
               <header className="section-heading about-heading">
                 <h2 id="about-title">Quem vai fazer o seu site.</h2>
@@ -199,18 +186,12 @@ export default function Home() {
                 </div>
               </div>
 
-              <p className="about-stack"><span>No dia a dia</span> Next.js · React · TypeScript · HTML e CSS</p>
-
             </div>
           </div>
         </section>
 
         <section className="section-faq reveal-section" id="faq" aria-labelledby="faq-title">
           <div className="shell editorial-grid">
-            <div className="section-rail">
-              <p className="eyebrow">Dúvidas</p>
-            </div>
-
             <div className="section-content">
               <header className="section-heading faq-heading">
                 <h2 id="faq-title">Perguntas frequentes.</h2>

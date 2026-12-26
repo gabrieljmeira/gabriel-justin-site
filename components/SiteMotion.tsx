@@ -8,7 +8,7 @@ export function SiteMotion() {
   useEffect(() => {
     const root = document.getElementById("conteudo");
     if (!root || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
-    const selectors = [".section-rail", ".section-heading", ".service-capabilities article", ".format-row", ".pricing-card", ".commercial-conditions article", ".about-copy-grid", ".about-facts-v3 > div", ".faq-item", ".process-mobile-step"].join(",");
+    const selectors = [".section-heading", ".service-capabilities article", ".format-row", ".pricing-card", ".commercial-conditions article", ".about-copy-grid", ".about-facts-v3 > div", ".faq-item", ".process-mobile-step"].join(",");
     let observer: IntersectionObserver | undefined;
     const pending = new Map<HTMLElement, Animation>();
     const animations = new Set<Animation>();

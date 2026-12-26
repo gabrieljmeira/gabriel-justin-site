@@ -285,11 +285,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
   display: grid;
   gap: 28px;
 }
-.section-rail {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
 .section-content { min-width: 0; }
 .section-heading {
   display: grid;
@@ -765,13 +760,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
     gap: var(--grid-gap);
     align-items: start;
   }
-  .section-rail {
-    position: sticky;
-    top: calc(var(--header-h) + 28px);
-    display: grid;
-    gap: 8px;
-    align-content: start;
-  }
   .section-heading { max-width: 900px; }
   .section-heading h2 { font-size: clamp(3.5rem, 5.2vw, 4.8rem); }
 }
@@ -954,21 +942,6 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) !important;
   gap: var(--space-5);
-}
-.section-rail {
-  position: static !important;
-  top: auto !important;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-4);
-}
-.section-rail::after {
-  content: "";
-  width: 54px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: .72;
 }
 .eyebrow {
   color: var(--text-soft);
@@ -1928,16 +1901,6 @@ p, li { text-wrap: pretty; }
 }
 .pricing-card-price small { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; }
 
-/* Seções numeradas, como índice de um caderno. */
-main { counter-reset: sec; }
-.section-rail { counter-increment: sec; }
-.section-rail::after { display: none; }
-.section-rail .eyebrow { color: var(--muted); }
-.section-rail .eyebrow::before {
-  content: counter(sec, decimal-leading-zero) " / ";
-  color: var(--accent);
-}
-
 /* ---------- Superfícies: sem vidro, sem brilho, sem sombra ---------- */
 .site-header, .site-header.is-scrolled { background: var(--bg); backdrop-filter: none; box-shadow: none; }
 .site-header { border-bottom: 1px solid transparent; }
@@ -2061,11 +2024,8 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 /* Anti-IA: seções de texto em fundo chapado; degradês entre tons quase iguais só criavam faixas. */
 .section-process, .section-about, .section-faq { background: var(--bg) !important; }
 
-/* Sobre: texto corrido em duas frases curtas e linha de ferramentas. */
+/* Sobre: texto corrido em duas frases curtas. */
 .about-method p + p { margin-top: 1em; }
-.about-stack { margin: clamp(28px, 4vw, 44px) 0 0; color: var(--text-soft); font-size: 1.0625rem; }
-.about-stack span { display: block; margin-bottom: 6px; color: var(--muted); font: 400 .78rem/1.4 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
-@media (min-width: 760px) { .about-stack span { display: inline; margin: 0 14px 0 0; } }
 
 /* Valores: linha "sob medida" (dashboards e sistemas). */
 
@@ -2102,9 +2062,7 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
    Sem rótulos em caixa-alta monoespaçada, sem numeração de seção, sem selo girado,
    sem moldura deslocada, sem pílulas de status. Tudo em texto corrido.
    ========================================================================== */
-.section-rail .eyebrow::before { content: none; }
 .eyebrow { color: var(--muted); font-size: .95rem; letter-spacing: 0; }
-.about-stack span { text-transform: none; letter-spacing: 0; font-size: .95rem; }
 
 /* Processo: quatro passos em texto, sem pontos, numeração nem etiquetas. */
 .step-item { padding: 22px 0 24px 0; border-left: 0; border-top: 1px solid var(--line); }
@@ -2134,3 +2092,10 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 /* Formato escolhido no briefing, com o valor inicial à vista. */
 .briefing-choice { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 4px; color: var(--text-soft); line-height: 1.5; }
 .briefing-choice strong { color: var(--text); }
+
+/* Menos espaço e títulos menores: a página anda mais rápido até o que interessa. */
+.section-showcase, .section-pricing, .section-process, .section-about, .section-faq { padding-block: clamp(52px, 6vw, 80px); }
+.section-base .section-heading, .section-pricing .section-heading, .section-process .section-heading, .section-about .section-heading, .section-faq .section-heading { margin-bottom: clamp(24px, 3vw, 36px); }
+.section-base .section-heading h2, .section-pricing .section-heading h2, .section-process .section-heading h2, .section-about .section-heading h2, .section-faq .section-heading h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+/* A frase de abertura do Sobre deixa de competir com o título. */
+.section-about .about-lead p { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.3; }
