@@ -33,6 +33,7 @@ function Field({ name, label, value, placeholder, rows, error, disabled, onChang
 
 export function ProjectBriefing() {
   const [step, setStep] = useState(1);
+  const [direction, setDirection] = useState<"forward" | "back">();
   const [data, setData] = useState<BriefingData>(initialData);
   const [errors, setErrors] = useState<BriefingErrors>({});
   const [referencesOpen, setReferencesOpen] = useState(false);
@@ -138,6 +139,7 @@ export function ProjectBriefing() {
     return false;
   }
   function moveTo(nextStep: number) {
+    setDirection(nextStep > step ? "forward" : "back");
     setErrors({}); setStep(nextStep); setCopyStatus(""); setConfirmClear(false);
     if (nextStep === 3 && data.references) setReferencesOpen(true);
     window.scrollTo({ top: 0, behavior: getMotionState().enabled ? "smooth" : "instant" });
@@ -202,7 +204,7 @@ export function ProjectBriefing() {
       {data.format && <p className="briefing-choice"><strong>{formatLabels[data.format]}</strong>{`, a partir de ${formatPrice(STARTING_PRICES[data.format])}. Valor final e escopo combinados antes do início.`}</p>}
       <form className="briefing-form" onSubmit={next} noValidate>
         {step === 1 && <>
-          <div key={step} className="question-heading step-enter"><span>01</span><div>
+          <div key={step} className="question-heading step-enter" data-direction={direction}><span>01</span><div>
             <h1 ref={headingRef} tabIndex={-1}>Qual é o seu negócio?</h1>
           </div></div>
           <Field name="businessName" label="Nome do negócio" value={data.businessName} placeholder="Ex.: Bella Eventos" error={errors.businessName} disabled={!ready} onChange={(v) => update("businessName", v)} />
@@ -210,7 +212,7 @@ export function ProjectBriefing() {
           <div className="form-actions single"><button className="button button-primary" type="submit" disabled={!ready}>Continuar</button></div>
         </>}
         {step === 2 && <>
-          <div key={step} className="question-heading step-enter"><span>02</span><div>
+          <div key={step} className="question-heading step-enter" data-direction={direction}><span>02</span><div>
             <h1 ref={headingRef} tabIndex={-1}>O que você quer com o site?</h1>
           </div></div>
           <Field name="goal" label="Objetivo principal" value={data.goal} placeholder="Ex.: Quero receber pedidos de orçamento pelo WhatsApp e apresentar os serviços da empresa." rows={7} error={errors.goal} onChange={(v) => update("goal", v)} />
@@ -220,7 +222,7 @@ export function ProjectBriefing() {
           </div>
         </>}
         {step === 3 && <>
-          <div key={step} className="question-heading step-enter"><span>03</span><div>
+          <div key={step} className="question-heading step-enter" data-direction={direction}><span>03</span><div>
             <h1 ref={headingRef} tabIndex={-1}>Logo e referências.</h1>
             <p>Compartilhe sites com o estilo que você procura.</p>
           </div></div>

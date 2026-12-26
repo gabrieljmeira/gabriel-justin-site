@@ -548,7 +548,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
   transform-origin: left center;
   transition: transform var(--dur-base) var(--ease-base);
 }
-.briefing-form { animation: form-in 280ms ease both; }
 .question-heading {
   display: grid;
   grid-template-columns: 30px 1fr;
@@ -686,10 +685,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 22px); }
 }
 
 /* Motion */
-@keyframes form-in {
-  from { opacity: 0; transform: translateX(10px); }
-  to { opacity: 1; transform: translateX(0); }
-}
 
 /* Tablet */
 @media (min-width: 760px) {
@@ -1773,7 +1768,9 @@ main {
  .button:active { transform: none; }
 }
 
-.step-enter { animation: response-in var(--dur-panel) var(--ease-enter) both; }
+.step-enter[data-direction] { animation: step-in var(--dur-panel) var(--ease-enter) both; }
+.step-enter[data-direction="back"] { --step-x: -12px; }
+@keyframes step-in { from { opacity: 0; transform: translateX(var(--step-x, 12px)); } }
 
 /* Part 2: calm entrances and readable content at narrow widths. */
 :root { --ease-editorial: cubic-bezier(.22, .61, .36, 1); }
