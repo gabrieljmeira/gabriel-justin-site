@@ -1978,7 +1978,6 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 .step-item h3 { margin: 0; font-size: clamp(1.45rem, 2.1vw, 1.85rem); line-height: 1.08; letter-spacing: -.02em; }
 .step-item p { margin: 0; max-width: 34ch; color: var(--text-soft); line-height: 1.6; }
 @media (min-width: 900px) {
-  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
   .step-item { padding: 44px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .step-item::before { left: 0; top: -5px; }
 }
@@ -2111,3 +2110,7 @@ h1, h2, h3 { overflow-wrap: break-word; }
   :root { --header-h: 56px; }
   .mobile-menu nav > a:not(.mobile-contact) { min-height: 48px; padding-block: 0; font-size: 1.35rem; }
 }
+
+/* Processo: 2 colunas até 1179px, 4 a partir daí. */
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; } }
+@media (min-width: 1180px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; } }
