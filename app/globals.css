@@ -1804,9 +1804,9 @@ main {
   display: flex; align-items: center; justify-content: center;
   background: var(--accent); color: var(--bg); font-weight: 700;
   opacity: 0; visibility: hidden; transform: translateY(12px);
-  transition: opacity var(--dur-base) var(--ease-base), transform var(--dur-base) var(--ease-base), visibility var(--dur-base);
+  transition-property: opacity, transform, visibility; transition-timing-function: var(--ease-base); transition-duration: 150ms;
 }
-.mobile-cta.is-visible { opacity: 1; visibility: visible; transform: none; }
+.mobile-cta.is-visible { opacity: 1; visibility: visible; transform: none; transition-duration: var(--dur-base); }
 /* O espaço do botão fixo fica dentro do rodapé, com o fundo dele: sem faixa solta quando o botão sai. */
 @media (max-width: 899px) { .site-footer { padding-bottom: 72px; } }
 @media (min-width: 900px) { .mobile-cta { display: none; } }
