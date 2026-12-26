@@ -2114,3 +2114,11 @@ h1, h2, h3 { overflow-wrap: break-word; }
 /* Processo: 2 colunas até 1179px, 4 a partir daí. */
 @media (min-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; } }
 @media (min-width: 1180px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; } }
+
+/* Retorno ao toque. */
+.mobile-cta.is-visible:active { transform: scale(.985); transition-duration: var(--dur-press); }
+.faq-item summary:active, .mobile-menu nav > a:not(.mobile-contact):active, .menu-toggle:active {
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.mobile-contact:active { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .mobile-cta.is-visible:active { transform: none; } }

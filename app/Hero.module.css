@@ -100,4 +100,5 @@
 .prices span { color: var(--text-soft); }
 .prices strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .prices a:hover strong { color: var(--accent); }
+.prices a:active { background: color-mix(in srgb, var(--text) 8%, transparent); }
 .copy > .conditions { max-width: 52ch; color: var(--muted); font-size: .9rem; line-height: 1.55; }
