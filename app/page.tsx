@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { HeroEntrance } from "@/components/HeroEntrance";
 import { FaqList } from "@/components/FaqList";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingTable } from "@/components/PricingTable";
@@ -63,7 +62,6 @@ export default function Home() {
   return (
     <>
       <Header />
-      <HeroEntrance />
       <SmoothScroll />
       <main id="conteudo" tabIndex={-1} className={desktop.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
@@ -72,11 +70,11 @@ export default function Home() {
           <div className={hero.grid}>
             <div className={hero.primary}>
               <h1 id="hero-title" className={hero.title}>
-                <span className={hero.line} data-hero-part="0">Sites para empresas,</span>{" "}
-                <span className={hero.line} data-hero-part="1">prontos em até <span className={hero.delivery}>7 dias úteis</span></span>
+                <span className={hero.line}>Sites para empresas,</span>{" "}
+                <span className={hero.line}>prontos em até <span className={hero.delivery}>7 dias úteis</span></span>
               </h1>
 
-              <div className={hero.copy} data-hero-part="2">
+              <div className={hero.copy}>
                 <p>
                   Landing pages e sites institucionais para apresentar sua empresa e facilitar pedidos de orçamento. Também faço dashboards e sistemas sob medida.
                 </p>

@@ -1,5 +1,3 @@
-export const HERO_ENTER = "site:hero-enter";
-
 // Movement follows only the system setting. The page has no control of its own because nothing
 // on it moves by itself for more than a moment.
 const systemQuery = () => (typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined);

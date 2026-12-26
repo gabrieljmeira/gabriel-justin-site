@@ -5,7 +5,7 @@ import s from "./HeroShowcase.module.css";
 // it out. The frame itself is decorative.
 export function HeroShowcase() {
   return (
-    <figure className={s.figure} data-hero-part="2">
+    <figure className={s.figure}>
       <div className={s.browser} aria-hidden="true">
         <div className={s.chrome}><i /><i /><i /><span>clinica-vida.exemplo</span><em>Demonstrativo</em></div>
         <div className={s.viewport}>

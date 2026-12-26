@@ -75,22 +75,22 @@
   .hero.hero { padding-top: 24px; padding-bottom: 56px; }
 }
 
+/* Só o mockup entra, sem opacidade para não atrasar o LCP; o texto já pintado não se move. */
+@media (prefers-reduced-motion: no-preference) {
+  .grid > figure { animation: hero-figure 400ms var(--ease-enter) both; }
+}
+@keyframes hero-figure { from { transform: translateY(12px); } }
+
 @media (min-width: 900px) {
   .delivery { position: relative; }
-  :global(html[data-motion="full"]) .hero[data-entered="true"] .delivery::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -.06em;
-    height: 1px;
-    background: currentColor;
-    opacity: .45;
-    transform-origin: left;
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .delivery::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -.06em;
+    height: 1px; background: currentColor; opacity: .45; transform-origin: left;
     animation: delivery-draw var(--dur-slow) var(--dur-panel) var(--ease-enter) both;
   }
 }
-
 @keyframes delivery-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Valores iniciais na primeira tela: uma linha por serviço, levando à seção Valores. */
