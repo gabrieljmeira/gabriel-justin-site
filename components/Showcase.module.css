@@ -150,50 +150,34 @@
   --m-side: #101315; --m-hi: #232a2f; --m-card: #1d2226;
 }
 
-.real {
-  container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #0d0d10;
-}
-.realChrome { flex: none; display: flex; align-items: center; gap: 1.1cqw; height: 4.6cqw; padding: 0 2cqw; background: #17171c; color: #cfcac2; font: 400 1.25cqw/1 var(--font-mono); }
-.realChrome i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: currentColor; opacity: .28; }
-.realChrome span { margin-left: 2cqw; opacity: .7; }
-.real img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
-
-.tilt {
-  position: relative;
-  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 320ms var(--ease-base);
-  will-change: transform;
-}
-
-/* ---------- Showcase: stacked cards ---------- */
-.stack { display: grid; gap: 28px; }
-.card { display: grid; gap: 22px; padding-top: 22px; border-top: 1px solid var(--line); background: var(--bg); }
-.meta { display: grid; align-content: end; gap: 10px; }
-.meta h3 { margin: 4px 0 0; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.04; }
-.meta p { margin: 0; max-width: 36ch; color: var(--text-soft); line-height: 1.6; }
-.tag { color: var(--muted); font: 400 .9rem/1.4 var(--font-sans); }
-.meta :global(.format-link) { margin-top: 8px; }
-
+/* Projeto real em destaque e, abaixo, a grade de demonstrações. */
+.showcase { display: grid; gap: 64px; }
+.feature { display: grid; gap: 24px; align-items: center; padding-top: 24px; border-top: 1px solid var(--line); }
+.print { overflow: hidden; aspect-ratio: 530 / 375; border: 1px solid var(--line); border-radius: 4px; }
+/* No celular o print inteiro fica ilegível: mostra o trecho dos indicadores. */
+.print img { display: block; width: 264.2%; max-width: none; height: auto; margin: -35.8% 0 0 -56.6%; }
+.about { display: grid; gap: 12px; justify-items: start; }
+.about h3 { margin: 0; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.04; }
+.about > p { margin: 0; max-width: 40ch; color: var(--text-soft); line-height: 1.6; }
+.about ul { margin: 0; padding: 0; list-style: none; justify-self: stretch; }
+.about li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--text-soft); }
+.about .tag { color: var(--muted); font-size: .9rem; }
+.about > .price, .demos li > .price { color: var(--text); font-weight: 600; }
+.demos { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 24px; }
+.demos li { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.shot { overflow: hidden; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 4px; }
+.shot .chrome { display: none; }
+.demos li > h3 { margin: 0; font-size: 1.35rem; line-height: 1.15; overflow-wrap: break-word; }
+.demos li > p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.demos li :global(.format-link) { justify-self: start; min-height: 44px; }
+@media (min-width: 680px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) {
-  .stack { gap: 0; }
-  .card {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 40px;
-    padding: 26px 0 34px;
-    margin-bottom: 36px;
-  }
-  .meta h3 { font-size: clamp(2rem, 3vw, 2.8rem); }
+  .feature { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; }
+  .print { aspect-ratio: auto; }
+  .print img { width: 100%; margin: 0; }
 }
-/* A pilha só vale quando o card inteiro cabe na tela; em janela baixa o próximo card cobriria o texto. */
-@media (min-width: 900px) and (max-width: 1799px) and (min-height: 780px), (min-width: 1800px) and (min-height: 860px) {
-  .card { position: sticky; top: calc(var(--header-h) + 16px + var(--i) * 26px); }
-  .card:focus-within { z-index: 1; }
+@media (min-width: 1000px) {
+  .demos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .demos li[data-kind="site"] { grid-column: span 2; }
+  .demos li[data-kind="app"] { grid-column: span 3; }
 }
-@media (prefers-reduced-motion: reduce) { .tilt { transition: none; } }

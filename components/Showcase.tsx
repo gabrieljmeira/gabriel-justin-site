@@ -1,56 +1,72 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { whatsappUrl } from "@/lib/site";
+import { STARTING_PRICES, formatPrice } from "@/lib/prices";
 import { appConcepts, concepts } from "./concepts";
 import { MockApp } from "./MockApp";
 import { MockSite } from "./MockSite";
-import { Tilt } from "./Tilt";
 import s from "./Showcase.module.css";
+
+// O valor inicial do formato que cada exemplo ilustra, ao lado dele.
+const prices = {
+  "Landing page": `A partir de ${formatPrice(STARTING_PRICES["landing-page"])}`,
+  "Site institucional": `A partir de ${formatPrice(STARTING_PRICES.institucional)}`,
+  Dashboard: `A partir de ${formatPrice(STARTING_PRICES.dashboard)}`,
+  Sistema: "Valor conforme a necessidade",
+} as const;
+
+const painelContact = whatsappUrl("Olá, Gabriel! Vi o painel da Rocket TCG no seu site e gostaria de conversar sobre a criação de um dashboard para o meu negócio.");
 
 export function Showcase() {
   return (
-    <div className={s.stack}>
-      {concepts.map((concept, index) => (
-        <article className={s.card} key={concept.kind} style={{ "--i": index } as CSSProperties}>
-          <Tilt className={s.tilt} max={3}><MockSite concept={concept} /></Tilt>
-          <div className={s.meta}>
-            <span className={s.tag}>Demonstrativo · {concept.format}</span>
-            <h3>{concept.name}</h3>
-            <p>{concept.direction}</p>
-            <Link className="format-link" href={concept.href}>Ver estrutura <span aria-hidden="true">→</span></Link>
-          </div>
-        </article>
-      ))}
-      {/* Projeto real (não fictício): print do dashboard de gestão que construí para uma loja de cartas. */}
-      <article className={s.card} style={{ "--i": concepts.length } as CSSProperties}>
-        <Tilt className={s.tilt} max={3}>
-          <div className={s.real}>
-            <div className={s.realChrome}><i /><i /><i /><span>Dashboard sob medida</span></div>
-            <img
-              src="/dashboard-rocket-tcg.webp"
-              width={1400}
-              height={1392}
-              alt="Dashboard de gestão de uma loja de cartas colecionáveis: faturamento, lucro líquido, despesas, estoque baixo, meta do mês e vendas ao longo do período."
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </Tilt>
-        <div className={s.meta}>
-          <span className={s.tag}>Projeto real · Dashboard</span>
+    <div className={s.showcase}>
+      {/* Projeto real (não fictício): painel de gestão de uma loja de cartas. */}
+      <article className={s.feature}>
+        <div className={s.print}>
+          <img
+            src="/dashboard-rocket-tcg.webp"
+            width={1400}
+            height={1392}
+            alt="Dashboard de gestão de uma loja de cartas colecionáveis: faturamento, lucro líquido, despesas, estoque baixo, meta do mês e vendas ao longo do período."
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className={s.about}>
+          <p className={s.tag}>Projeto real, dashboard</p>
           <h3>Rocket TCG</h3>
           <p>Gestão de uma loja de cartas colecionáveis: vendas, despesas, estoque e envios em um só painel.</p>
+          <ul>
+            <li>Faturamento, lucro líquido e despesas</li>
+            <li>Estoque baixo e pedidos a enviar</li>
+            <li>Meta do mês</li>
+            <li>Vendas e despesas ao longo do período</li>
+          </ul>
+          <p className={s.price}>{`Dashboard a partir de ${formatPrice(STARTING_PRICES.dashboard)}`}</p>
+          <a className="button button-primary" href={painelContact} target="_blank" rel="noreferrer">Quero um painel assim</a>
         </div>
       </article>
-      {appConcepts.map((concept, index) => (
-        <article className={s.card} key={concept.kind} style={{ "--i": concepts.length + 1 + index } as CSSProperties}>
-          <Tilt className={s.tilt} max={3}><MockApp concept={concept} /></Tilt>
-          <div className={s.meta}>
-            <span className={s.tag}>Demonstrativo · {concept.format}</span>
+
+      <ul className={s.demos}>
+        {concepts.map((concept) => (
+          <li key={concept.kind} data-kind="site">
+            <div className={s.shot}><MockSite concept={concept} /></div>
             <h3>{concept.name}</h3>
+            <p>Demonstrativo, {concept.format.toLowerCase()}</p>
             <p>{concept.direction}</p>
-          </div>
-        </article>
-      ))}
+            <p className={s.price}>{prices[concept.format]}</p>
+            <Link className="format-link" href={concept.href}>Ver estrutura</Link>
+          </li>
+        ))}
+        {appConcepts.map((concept) => (
+          <li key={concept.kind} data-kind="app">
+            <div className={s.shot}><MockApp concept={concept} /></div>
+            <h3>{concept.name}</h3>
+            <p>Demonstrativo, {concept.format.toLowerCase()}</p>
+            <p>{concept.direction}</p>
+            <p className={s.price}>{prices[concept.format]}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
