@@ -2099,3 +2099,9 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 .section-base .section-heading h2, .section-pricing .section-heading h2, .section-process .section-heading h2, .section-about .section-heading h2, .section-faq .section-heading h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 /* A frase de abertura do Sobre deixa de competir com o título. */
 .section-about .about-lead p { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.3; }
+
+/* O foco do teclado para fora do cabeçalho e do botão fixo. */
+:where(main, footer) :where(a, button, input, textarea, summary) { scroll-margin-top: calc(var(--header-h) + 8px); }
+@media (max-width: 899px) {
+  :where(main, footer) :where(a, button, input, textarea, summary) { scroll-margin-bottom: 80px; }
+}
