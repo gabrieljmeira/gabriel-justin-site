@@ -1,42 +1,17 @@
-export const MOTION_CHANGE = "site:motion-change";
 export const HERO_ENTER = "site:hero-enter";
-export const STORAGE_KEY = "gj-motion-v1";
-type Preference = "full" | "reduced";
-// Only an explicit choice is kept here; without one, the system preference is read every time.
-let selection: Preference | undefined;
 
+// Movement follows only the system setting. The page has no control of its own because nothing
+// on it moves by itself for more than a moment.
 const systemQuery = () => (typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined);
 
 export function getMotionState() {
-  if (selection === undefined) {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "reduced" || saved === "full") selection = saved;
-    } catch { /* Blocked storage: follow the system. */ }
-  }
-  return { enabled: selection ? selection === "full" : !systemQuery()?.matches };
-}
-
-export function setMotionPreference(value: Preference) {
-  selection = value;
-  try { localStorage.setItem(STORAGE_KEY, value); } catch { /* In-memory choice still works. */ }
-  window.dispatchEvent(new Event(MOTION_CHANGE));
+  return { enabled: !systemQuery()?.matches };
 }
 
 export function watchMotion(callback: (state: ReturnType<typeof getMotionState>) => void) {
-  const notify = () => callback(getMotionState());
-  const storage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY || event.key === null) { selection = undefined; notify(); }
-  };
   const query = systemQuery();
-  const system = () => { if (selection === undefined) notify(); };
-  query?.addEventListener("change", system);
-  window.addEventListener(MOTION_CHANGE, notify);
-  window.addEventListener("storage", storage);
+  const notify = () => callback(getMotionState());
+  query?.addEventListener("change", notify);
   notify();
-  return () => {
-    query?.removeEventListener("change", system);
-    window.removeEventListener(MOTION_CHANGE, notify);
-    window.removeEventListener("storage", storage);
-  };
+  return () => query?.removeEventListener("change", notify);
 }

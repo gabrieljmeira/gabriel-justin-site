@@ -1921,7 +1921,7 @@ p, li { text-wrap: pretty; }
 .desktop-nav a, .header-contact, .menu-toggle { font-weight: 450; letter-spacing: 0; }
 
 /* Metadado: monoespaçada, sem caixa-alta espaçada. */
-.eyebrow, .pricing-card-price > span, .about-method span, .legal-updated, .hero-v3 div[data-hero-part="0"], .hero-v3 aside > p:first-child, .field-hint, .optional {
+.eyebrow, .pricing-card-price > span, .about-method span, .legal-updated, .hero-v3 aside > p:first-child, .field-hint, .optional {
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: .76rem;
@@ -1965,7 +1965,6 @@ main { counter-reset: sec; }
 .faq-item { border-bottom: 1px solid var(--line-soft); }
 
 /* ---------- Hero ---------- */
-.hero-v3 div[data-hero-part="0"] { color: var(--muted); }
 .hero-v3 aside > p:first-child { color: var(--muted); }
 
 /* ---------- Ação ---------- */
@@ -2121,12 +2120,9 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 .final-cta h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); max-width: 20ch; line-height: 1.08; }
 
 /* Hero: sem moldura deslocada. */
-.hero-v3 div[data-hero-part="0"] { font-size: .95rem; }
 
 /* Hero só com texto: o título grande é o destaque, os exemplos ficam na seção de demonstrações. */
 
-.hero-v3 div[data-hero-part="0"]:not([class*="line"]) { justify-content: flex-end; }
-.hero-v3 div[data-hero-part="0"] button { margin-left: auto; }
 
 /* Valores: condições em linhas (rótulo e texto), no lugar dos três blocos com números grandes. */
 .terms { margin: clamp(40px, 5vw, 64px) 0 0; border-bottom: 1px solid var(--line); }
@@ -2136,4 +2132,3 @@ p a:not([class]) { text-decoration: underline; text-underline-offset: .18em; tex
 @media (min-width: 760px) {
   .terms > div { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 40px; align-items: baseline; }
 }
-.faq-untyped { color: transparent; }

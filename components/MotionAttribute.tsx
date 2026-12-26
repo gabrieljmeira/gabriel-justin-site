@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { STORAGE_KEY, watchMotion } from "@/lib/motion-preference";
+import { watchMotion } from "@/lib/motion-preference";
 
-// Publishes the preference as html[data-motion] on every route. The inline script applies a saved
-// pause before the first paint, so entrance animations do not run while the page hydrates.
-const beforePaint = `try{if(localStorage.getItem("${STORAGE_KEY}")==="reduced")document.documentElement.dataset.motion="reduced"}catch{}`;
-
+// Publishes the preference as html[data-motion] on every route. Before hydration, the
+// prefers-reduced-motion block in globals.css already covers visitors who ask for less motion.
 export function MotionAttribute() {
   useEffect(() => watchMotion(({ enabled }) => {
     document.documentElement.dataset.motion = enabled ? "full" : "reduced";
   }), []);
-  return <script dangerouslySetInnerHTML={{ __html: beforePaint }} />;
+  return null;
 }

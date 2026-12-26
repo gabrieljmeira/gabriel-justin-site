@@ -40,6 +40,8 @@ const services = schema["@graph"].filter((item) => item["@type"] === "Service");
 assert.equal(services.length, 4);
 assert.deepEqual(services.filter((item) => item.offers).map((item) => item.offers.priceSpecification.minPrice).sort((a, b) => a - b), [600, 700, 1300], "landing page, dashboards and institutional carry a starting price; systems have none");
 assert.ok(!home.includes("data-count"), "fixed offer is not a counter");
+assert.ok(!home.includes("gj-motion-v1"), "motion follows only the system preference");
+assert.ok(home.includes("<p>Principalmente pelo WhatsApp."), "FAQ answers are plain text");
 const serviceButtons = [...home.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*>Conversar sobre (dashboard|sistema)/g)];
 assert.equal(serviceButtons.length, 2, "dashboard and system contact buttons");
 for (const [, href, service] of serviceButtons) assert.ok(new URL(href.replaceAll("&amp;", "&")).searchParams.get("text").includes(`um ${service}`), `WhatsApp message asks for ${service}`);

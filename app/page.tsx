@@ -4,7 +4,6 @@ import { Footer } from "@/components/Footer";
 import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroEntrance } from "@/components/HeroEntrance";
-import { MotionToggle } from "@/components/MotionToggle";
 import { FaqList } from "@/components/FaqList";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { PricingCarousel } from "@/components/PricingCarousel";
@@ -64,10 +63,6 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <section className={`hero-v3 ${hero.hero}`} aria-labelledby="hero-title" data-hero>
           <div className={hero.shell}>
-          <div className={hero.topline} data-hero-part="0">
-            <MotionToggle />
-          </div>
-
           <div className={hero.grid}>
             <div className={hero.primary}>
               <h1 id="hero-title" className={hero.title}>

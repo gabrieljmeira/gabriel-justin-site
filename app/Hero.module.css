@@ -10,32 +10,6 @@
   margin-inline: auto;
 }
 
-.topline {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-bottom: 24px;
-  color: var(--muted);
-  font-size: .8125rem;
-  line-height: 1.6;
-}
-
-.motionToggle {
-  min-height: 44px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.motionToggle:hover { color: var(--text); }
-.motionToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-
 .grid {
   display: grid;
   gap: 32px;
@@ -80,7 +54,6 @@
 @media (min-width: 760px) {
   .hero.hero { padding-top: 40px; padding-bottom: 64px; }
   .shell { width: min(calc(100% - 64px), var(--max)); }
-  .topline { margin-bottom: 32px; }
   .title { font-size: clamp(3.5rem, 7.5vw, 4.5rem); }
   .copy > p { font-size: 1.125rem; }
   .actions { display: flex; flex-wrap: wrap; }
@@ -90,9 +63,6 @@
 @media (min-width: 900px) {
   .hero.hero { overflow-x: clip; }
   .hero.hero { padding-top: 20px; padding-bottom: 48px; }
-  .shell { position: relative; }
-  /* Pausar animações sai do fluxo: não empurra o título para baixo. */
-  .topline { position: absolute; top: -8px; right: 0; z-index: 2; margin: 0; }
   .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 48px; padding-top: 28px; }
   /* O navegador sangra até a borda direita da tela. */
   .grid > figure { margin-right: calc((100vw - min(100vw - 64px, var(--max))) / -2); }
