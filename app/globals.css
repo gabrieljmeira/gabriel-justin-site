@@ -1694,7 +1694,7 @@ main {
 .legal-summary {
   display: grid;
   gap: clamp(28px, 4vw, 42px);
-  max-width: 700px;
+  max-width: 36rem;
 }
 
 .legal-summary section {
@@ -1722,14 +1722,6 @@ main {
   border-top: 0;
   color: var(--muted-2);
   font-size: .72rem;
-}
-
-@media (min-width: 760px) {
-  .legal-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: none;
-    gap: clamp(28px, 4vw, 48px);
-  }
 }
 
 /* Audit refinements: keep content visible; constrain decoration rather than clipping text. */
